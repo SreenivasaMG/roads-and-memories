@@ -41,7 +41,45 @@
   const audioTile = a => `<article class="audio-tile"><span class="audio-num">${e(String(a.number).padStart(2,'0'))}</span><div class="audio-info"><h3><a href="${detailUrl('audio',a.id)}">${e(a.title)}</a></h3><small>${meta([e(a.duration || ui('ಅಧ್ಯಾಯ ')+a.number),`${count(a)} ${ui("ಅಭಿಪ್ರಾಯ")}`])}</small><div>${textLink(ui('ವಿವರಗಳು'),detailUrl('audio',a.id))}</div></div>${safeLink(a.url)?`<a class="audio-icon" href="${e(safeLink(a.url))}" target="_blank" rel="noopener noreferrer" aria-label="${e(a.title)} ${ui("ಆಲಿಸಿ")}">▷</a>`:ui('<span class="audio-icon" title="ಲಿಂಕ್ ಶೀಘ್ರದಲ್ಲೇ" aria-label="ಲಿಂಕ್ ಶೀಘ್ರದಲ್ಲೇ">▷</span>')}</article>`;
   const audioGrid = items => items.length ? `<div class="audio-grid">${items.map(audioTile).join('')}</div>` : empty();
   
-  const paragraphs = body => (body || []).map(p=>`<p>${e(p)}</p>`).join('');
+  const inlineText = text => text.split(/(\*\*[^*]+\*\*)/g).map(part => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(part);
+    return bold ? `<strong>${e(bold[1])}</strong>` : e(part);
+  }).join('');
+  const paragraphs = body => {
+    let html = '';
+    for (let index = 0; index < (body || []).length;) {
+      if (body[index] === '---') {
+        html += '<hr class="story-divider">';
+        index++;
+        continue;
+      }
+      const image = /^__IMAGE__:(.+)$/.exec(body[index]);
+      if (image) {
+        html += `<figure class="story-photo">${img(image[1],'assets/images/path.svg','','',true)}<figcaption>${e(image[1].split('/').pop().replace(/\.[^.]+$/, '').replace(/[-_]/g,' '))}</figcaption></figure>`;
+        index++;
+        continue;
+      }
+      const heading = /^\*\*(.+)\*\*$/.exec(body[index]);
+      const numbered = /^(\d+)\.\s*(.+)$/.exec(body[index]);
+      if (heading) {
+        html += `<h2 class="story-heading">${e(heading[1])}</h2>`;
+        index++;
+      } else if (numbered) {
+        const items = [];
+        while (index < body.length) {
+          const item = /^(\d+)\.\s*(.+)$/.exec(body[index]);
+          if (!item) break;
+          items.push(`<li>${inlineText(item[2])}</li>`);
+          index++;
+        }
+        html += `<ol class="story-list">${items.join('')}</ol>`;
+      } else {
+        html += `<p>${inlineText(body[index])}</p>`;
+        index++;
+      }
+    }
+    return html;
+  };
   function getStored(key){try{return localStorage.getItem(key);}catch{return null;}}
   function store(key,val){try{localStorage.setItem(key,val);}catch{}}
   function theme(value){document.documentElement.dataset.theme=value;store('aksharayana-theme',value);const button=document.querySelector('#theme');if(button){button.innerHTML=value==='dark'?sun:moon;button.setAttribute('aria-label',value==='dark'?'Light mode':'Dark mode');}}
