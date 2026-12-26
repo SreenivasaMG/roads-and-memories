@@ -1,10 +1,13 @@
 # Content editing guide
 
-Open the `data` folder in VS Code. All files are UTF-8. The examples below are meant to be pasted **inside** the existing array (before the final `];`), not as separate JavaScript files. Always leave a comma after each object. Use a unique ID in each collection and do not change published IDs. Text inside quotes must escape literal double quotes as `\"` and use `\n` for line breaks.
+Open the `data` folder in VS Code. All files are UTF-8. Each story, book, interview, and audiobook chapter has its own JavaScript file under its collection folder. Keep existing IDs unchanged and use a unique ID for each new entry. Text inside quotes must escape literal double quotes as `\"` and use `\n` for line breaks.
 
-## Add a story — `data/stories.js`
+To add an entry, create the next numbered file in the appropriate folder using the examples below. Then add a `<script defer src="data/..."></script>` tag for it to **every HTML page**, after `data/site.js` and before `assets/js/ui.js`. Keep these tags in numerical order. Each entry script appends its object to the corresponding global collection.
+
+## Add a story — `data/stories/story_04.js`
 ```js
-{
+window.STORIES = window.STORIES || [];
+window.STORIES.push({
   id: "story-004",
   title: "ಹೊಸ ಕಥೆಯ ಶೀರ್ಷಿಕೆ",
   category: "ಪ್ರವಾಸ",
@@ -17,13 +20,14 @@ Open the `data` folder in VS Code. All files are UTF-8. The examples below are m
     "ಎರಡನೇ ಪ್ಯಾರಾಗ್ರಾಫ್."
   ],
   comments: []
-},
+});
 ```
 Stories sort newest first by `date`; use YYYY-MM-DD. Each string in `body` is a paragraph.
 
-## Add a book — `data/books.js`
+## Add a book — `data/books/book_02.js`
 ```js
-{
+window.BOOKS = window.BOOKS || [];
+window.BOOKS.push({
   id: "book-002",
   title: "ಪುಸ್ತಕದ ಹೆಸರು",
   genre: "ಪ್ರವಾಸ ಕಥನ",
@@ -33,12 +37,13 @@ Stories sort newest first by `date`; use YYYY-MM-DD. Each string in `body` is a 
   excerpt: "ಪುಸ್ತಕದ ಪರಿಚಯ.",
   body: ["ಪುಸ್ತಕದ ಸಾರಾಂಶ."],
   comments: []
-},
+});
 ```
 
-## Add an interview — `data/interviews.js`
+## Add an interview — `data/interviews/interview_03.js`
 ```js
-{
+window.INTERVIEWS = window.INTERVIEWS || [];
+window.INTERVIEWS.push({
   id: "interview-003",
   title: "ಸಂದರ್ಶನದ ಹೆಸರು",
   channel: "ವಾಹಿನಿಯ ಹೆಸರು",
@@ -48,12 +53,13 @@ Stories sort newest first by `date`; use YYYY-MM-DD. Each string in `body` is a 
   excerpt: "ಸಂದರ್ಶನದ ಕಿರು ಪರಿಚಯ.",
   body: ["ಸಂದರ್ಶನದ ವಿವರಗಳು."],
   comments: []
-},
+});
 ```
 
-## Add an audiobook chapter — `data/audiobooks.js`
+## Add an audiobook chapter — `data/audiobooks/audiobook_05.js`
 ```js
-{
+window.AUDIOBOOKS = window.AUDIOBOOKS || [];
+window.AUDIOBOOKS.push({
   id: "travelogue-05",
   book: "ಪಯಣದ ನೆನಪುಗಳು",
   number: 5,
@@ -63,9 +69,11 @@ Stories sort newest first by `date`; use YYYY-MM-DD. Each string in `body` is a 
   excerpt: "ಅಧ್ಯಾಯದ ಪರಿಚಯ.",
   body: [],
   comments: []
-},
+});
 ```
 The `book` value groups chapters; `number` sorts them. Give each chapter a unique ID, including across different books.
+
+`data/site.js` remains a single site configuration object and is not part of these collections.
 
 ## Add comments to ANY entry
 Replace `comments: []` in the chosen story, book, video, or audio chapter with:

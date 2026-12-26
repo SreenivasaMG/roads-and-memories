@@ -1,8 +1,5 @@
-// Duplicate a complete entry block; keep IDs unique.
-// Add Kannada content in the main fields and optional English content under "en".
-// Comments are manually edited; see CONTENT_GUIDE.md.
-window.BOOKS = [
-  {
+window.BOOKS = window.BOOKS || [];
+window.BOOKS.push({
     "id": "first-travelogue",
     "title": "ಪಯಣದ ನೆನಪುಗಳು",
     "genre": "ಪ್ರವಾಸ ಕಥನ",
@@ -37,5 +34,4 @@ window.BOOKS = [
         "An excerpt or preface from the book can be published here."
       ]
     }
-  }
-];
+  });
