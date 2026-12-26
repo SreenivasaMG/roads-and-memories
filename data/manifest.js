@@ -8,10 +8,12 @@ window.DATA_FILES = {
     'data/stories/story_006.js',
     'data/stories/story_007.js',
     'data/stories/story_008.js',
-    'data/stories/story_009.js'
+    'data/stories/story_009.js',
+    'data/stories/story_010.js'
   ],
   books: [
-    'data/books/book_001.js'
+    'data/books/book_001.js',
+    'data/books/book_002.js'
   ],
   interviews: [
     'data/interviews/interview_001.js',
@@ -43,6 +45,7 @@ window.DATA_FILES = {
   paperPublications: [
     'data/paper-publications/paper_publication_001.js',
     'data/paper-publications/paper_publication_002.js',
-    'data/paper-publications/paper_publication_003.js'
+    'data/paper-publications/paper_publication_003.js',
+    'data/paper-publications/paper_publication_004.js'
   ]
 };

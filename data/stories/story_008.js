@@ -1,7 +1,7 @@
 window.STORIES = window.STORIES || [];
 window.STORIES.push({
   "id": "Story-008",
-  "title": "ಸರ್, ನಾಲ್ಕೂವರೆ ಸಾವಿರ ರೂಪಾಯಿ ನನ್ನ ಜೀವವನ್ನು ಉಳಿಸಿತು",
+  "title": "ಸರ್, ನಾಲ್ಕೂವರೆ ಸಾವಿರ ರೂಪಾಯಿ ನನ್ನ ಜೀವವನ್ನು ಉಳಿಸಿತು...!",
   "category": "ಪ್ರವಾಸ",
   "date": "2026-08-29",
   "minutes": 5,
