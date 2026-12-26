@@ -50,3 +50,6 @@
 
 /* v1.1: stable navigation and compact bilingual switch */
 .langbtn{border:1px solid #d6bb8780;border-radius:4px;background:transparent;color:#f4eddf;padding:0 10px;font-size:.78rem;font-weight:600;white-space:nowrap;min-height:39px}.langbtn:hover,.langbtn:focus-visible{background:#ffffff12}.navtools{align-items:center;flex-shrink:0}.translation-note{font-size:.82rem;color:var(--muted);padding:10px 0 0}:lang(en){--serif:Georgia,'Noto Serif Kannada',serif;--sans:system-ui,'Noto Sans Kannada',sans-serif}:lang(en) h1{letter-spacing:-.025em}.detail-hero{aspect-ratio:1.64;background:var(--surface)}@media(max-width:480px){.navtools{gap:5px}.langbtn{padding:0 7px;font-size:.73rem}.brand{gap:6px}.brand strong{font-size:1.05rem}.brand svg{width:27px}.iconbtn{width:34px;height:34px}.nav{gap:7px}}
+.book-subtitle{color:var(--muted);font-size:1rem;font-weight:600}
+.detail .book-subtitle{font-size:1.25rem;line-height:1.45;margin:0 0 4px}
+.detail .book-title{margin:2px 0 4px}

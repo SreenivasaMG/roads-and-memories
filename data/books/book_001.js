@@ -1,18 +1,20 @@
 window.BOOKS = window.BOOKS || [];
 window.BOOKS.push({
-    "id": "first-travelogue",
-    "title": "ಪಯಣದ ನೆನಪುಗಳು",
+    "id": "book_001",
+    "subtitle1": "ಸ್ವಂತ ಕಾರಿನಲ್ಲಿ",
+    "title": "ಬೆಂಗಳೂರಿನಿಂದ ಲಂಡನ್‌ಗೆ,",
+    "subtitle2": "ಒಂದು ರೋಚಕ ಪ್ರವಾಸ ಕಥನ!",
     "genre": "ಪ್ರವಾಸ ಕಥನ",
-    "year": "",
-    "publisher": "",
-    "pages": "",
-    "isbn": "",
-    "image": "assets/images/book.svg",
-    "purchaseUrl": "",
-    "excerpt": "ಹೊಸ ಊರುಗಳು, ಹೊಸ ಮುಖಗಳು ಮತ್ತು ಮನದಲ್ಲಿ ಉಳಿದ ಪ್ರವಾಸದ ಅನುಭವಗಳ ಸಂಗ್ರಹ.",
+    "year": "2025",
+    "publisher": "ಪಾಣಿಭಾತೆ ಪ್ರಕಾಶನ",
+    "authorContact": "8971073468",
+    "pages": "360",
+    "isbn": "978-93-343-1458-8",
+    "image": "assets/images/books/FrontPage-Kannada.png",
+    "samplePdf": "assets/images/books/Road_to_London-Kannada-Sample.pdf",
+    "purchaseUrl": "https://www.amazon.in/Kaarinalli-Bengalurininda-Londonige-%E0%B2%95%E0%B2%BE%E0%B2%B0%E0%B2%BF%E0%B2%A8%E0%B2%B2%E0%B3%8D%E0%B2%B2%E0%B2%BF-%E0%B2%AC%E0%B3%86%E0%B2%82%E0%B2%97%E0%B2%B3%E0%B3%82%E0%B2%B0%E0%B2%BF%E0%B2%A8%E0%B2%BF%E0%B2%82%E0%B2%A6/dp/9334314583/ref=sr_1_3?crid=TK4M4D9TX5UE&dib=eyJ2IjoiMSJ9.AhO-DuwFAZevkL5yULunjSQ37iWQMMlNxO0ih8Cm8MQ5pK_aEMkTn2LlyHc6iziuoqwavG7UPUX9iYlncSCzHkktLMD3g76AsFQUfsDYo1ws-mY93i9xsj8WLcF9Sp-iG5QiZVGjkhSx1zw2GhWEjgV4AQ5Xt_L27z6e7SCnC6Nvvie4njlnYUMkiKFgzQtHFVE1T5dPL5DdDdA1ArWUp2nKbjx17pSxZrDpSEgZNcw.nHSA9VnkD0p1THIox-P83J76zb9zPMW_0vQaW-spsg8&dib_tag=se&keywords=Swantha+Kaarinalli+Bengalurininda+Londonige%2C+Ondu+Rochaka+kathana&qid=1798293943&sprefix=swantha+kaarinalli+bengalurininda+londonige%2C+ondu+rochaka+kathana%2Caps%2C322&sr=8-3",
+    "excerpt": "ಈ ಪುಸ್ತಕವು ಒಂದು ವಿಶೇಷ ಪ್ರವಾಸ ಕಥನವಾಗಿದ್ದು, ದಂಪತಿಗಳು ಬೆಂಗಳೂರಿನಿಂದ ಲಂಡನ್‌ಗೆ ತಮ್ಮ ಸ್ವಂತ ಕಾರಿನಲ್ಲಿ ಸ್ವತಃ ಚಾಲನೆ ಮಾಡಿಕೊಂಡು, ಸುಮಾರು ೨೦ಕ್ಕೂ ಹೆಚ್ಚು ದೇಶಗಳನ್ನು, ೭೫ ದಿನಗಳಲ್ಲಿ ಸುಮಾರು ೧೯,೩೦೦ ಕಿ.ಮೀ. ಪ್ರಯಾಣಿಸಿರುವುದರ ಬಗ್ಗೆ ಬರೆದಿದ್ದಾರೆ. ಸ್ವತಃ ಪ್ರಯಾಣಿಕರೇ ಲೇಖಕರಾಗಿದ್ದು, ತಾವು ಕಂಡಂತಹ ಸ್ಥಳಗಳ ಮಾಹಿತಿ, ಹಾದು ಹೋಗುವಾಗ ನೋಡಿದಂತಹ ಪರಿಸರದ ಬಗ್ಗೆ ಪರಿಚಯಿಸುತ್ತಾ, ಹಾಗು ಈ ಅಂತರರಾಷ್ಟ್ರೀಯ ಪ್ರಯಾಣಕ್ಕೆ ಬೇಕಾಗುವ ಮಾಹಿತಿಗಳನ್ನು ಕಥಾರೂಪದಲ್ಲಿ ಕೊಡುತ್ತಾ, ನಮ್ಮನ್ನೂ ಸಹ ತಮ್ಮ ಪ್ರಯಾಣದೊಂದಿಗೆ ಕರೆದುಕೊಂಡು ಹೋಗುವಂತೆ ಪ್ರಸ್ತುತಪಡಿಸಿದ್ದಾರೆ. ಹಾಗೆಯೇ ಈ ಪ್ರಯಾಣಕ್ಕೆ ಮುಂಚಿತವಾಗಿ ನಡೆದ ತಯಾರಿ, ತೆಗೆದುಕೊಂಡ ನಿರ್ಧಾರಗಳ ಕುರಿತಾದ ಸಂಭಾಷಣೆಗಳು ಇತರರಿಗೆ ಸ್ಪೂರ್ತಿದಾಯಕವಾಗಿವೆ.",
     "body": [
-      "ಇದು ಲೇಖಕರ ಮೊದಲ ಪುಸ್ತಕದ ಪರಿಚಯಕ್ಕೆ ಮೀಸಲಾದ ಮಾದರಿ ಪಠ್ಯ. ಪುಸ್ತಕದ ನಿಜವಾದ ಶೀರ್ಷಿಕೆ, ಸಾರಾಂಶ, ಪ್ರಕಾಶಕರು ಮತ್ತು ಇತರ ವಿವರಗಳನ್ನು ನಂತರ ಸೇರಿಸಬಹುದು.",
-      "ಪುಸ್ತಕದ ಆಯ್ದ ಭಾಗ ಅಥವಾ ಮುನ್ನುಡಿಯನ್ನು ಇಲ್ಲಿ ಪ್ರಕಟಿಸಬಹುದು."
     ],
     "comments": [
       {
@@ -26,12 +28,7 @@ window.BOOKS.push({
       }
     ],
     "en": {
-      "title": "Memories of a Journey",
-      "genre": "Travelogue",
-      "excerpt": "A collection of new places, new faces and travel experiences that stayed in the mind.",
       "body": [
-        "This is sample text for the author’s first book. The actual title, synopsis, publisher and other details can be added later.",
-        "An excerpt or preface from the book can be published here."
       ]
     }
   });
