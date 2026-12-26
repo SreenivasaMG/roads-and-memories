@@ -8,7 +8,31 @@ To add an entry, create the next numbered file in the appropriate folder using t
 ```js
 window.STORIES = window.STORIES || [];
 window.STORIES.push({
-  id: "story-004",
+    "id": "Story-01",
+    "title": "ನಾ ಕಂಡ ಕೈಲಾಸ - ಒಂದು ಆಧ್ಯಾತ್ಮಿಕ ಪಯಣ",
+    "category": "ಆಧ್ಯಾತ್ಮಿಕ",
+    "date": "2026-08-18",
+    "minutes": 12,
+    "image": "assets/images/stories/kailas/Kailasa.jpeg",
+    "excerpt": "ಕೈಲಾಸ-ಮಾನಸಸರೋವರ ಯಾತ್ರೆ: ಭಕ್ತಿ, ಸಾಹಸ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಅನುಭವಗಳ ಅವಿಸ್ಮರಣೀಯ ಪಯಣ.",
+    "body": [
+      "**ಕಥಾಸಾರ:**",
+      "ಓಂ ನಮಃ ಶಿವಾಯ...!"
+    ],
+    "comments": [],
+    "en": {
+      "title": "Kailash - My Spiritual Journey",
+      "category": "spiritual",
+      "excerpt": "A profound pilgrimage of devotion, adventure, natural beauty and spiritual experience.",
+      "body": [
+        "With gratitude and thanks... Om Namah Shivaya...! 🙏"
+      ]
+    }
+  });
+
+window.STORIES = window.STORIES || [];
+window.STORIES.push({
+  id: "Story-04",
   title: "ಹೊಸ ಕಥೆಯ ಶೀರ್ಷಿಕೆ",
   category: "ಪ್ರವಾಸ",
   date: "2026-12-13",

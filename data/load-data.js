@@ -1,5 +1,5 @@
 (() => {
-  const collections = ['stories', 'books', 'interviews', 'audiobooks'];
+  const collections = ['stories', 'books', 'interviews', 'audiobooks', 'paperPublications', 'youtubeLinks'];
   const loaded = new Set();
   const pending = new Map();
 
@@ -7,6 +7,8 @@
   window.BOOKS = [];
   window.INTERVIEWS = [];
   window.AUDIOBOOKS = [];
+  window.PAPER_PUBLICATIONS = [];
+  window.YOUTUBE_LINKS = [];
 
   function collectionForUrl(value) {
     const url = new URL(value, location.href);
@@ -17,7 +19,9 @@
       stories: ['stories'],
       library: ['books'],
       interviews: ['interviews'],
-      audiobooks: ['audiobooks']
+      audiobooks: ['audiobooks'],
+      'paper-publications': ['paperPublications'],
+      'youtube-links': ['youtubeLinks']
     };
     if (pageCollections[page]) return pageCollections[page];
 
