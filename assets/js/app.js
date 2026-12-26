@@ -1,3 +1,4 @@
+window.DATA_READY.then(() => {
 (() => {
   'use strict';
   const original = { SITE: window.SITE, STORIES: window.STORIES, BOOKS: window.BOOKS, INTERVIEWS: window.INTERVIEWS, AUDIOBOOKS: window.AUDIOBOOKS };
@@ -138,6 +139,17 @@
   document.addEventListener('error',ev=>{const el=ev.target;if(el instanceof HTMLImageElement && el.dataset.fallback && !el.dataset.fallbackUsed){el.dataset.fallbackUsed='true';el.src=el.dataset.fallback;}},true);
   // Same-document navigation: data and fonts stay loaded, so cards never blank the entire page.
   const routes = new Set(Object.keys(renderers).map(name=>name+'.html'));
+  async function ensurePageData(url) {
+    try {
+      await window.loadCollections(window.collectionsForUrl(url));
+      for (const key of Object.keys(localizedCache)) delete localizedCache[key];
+      return true;
+    } catch (error) {
+      console.error('Unable to load page data.', error);
+      main.textContent = 'Page data could not be loaded. Please refresh the page.';
+      return false;
+    }
+  }
   function canRoute(a) {
     if (!a || a.hasAttribute('download') || (a.target && a.target !== '_self')) return false;
     const u = new URL(a.href,location.href);
@@ -146,15 +158,22 @@
   }
   if ('scrollRestoration' in history) history.scrollRestoration='manual';
   function saveScroll(){try{history.replaceState({...history.state,scrollY:scrollY,query:document.querySelector('#search')?.value||'',category:document.querySelector('#category')?.value||'',lang},'');}catch{}}
-  document.addEventListener('click',ev=>{
+  document.addEventListener('click',async ev=>{
     if(ev.defaultPrevented || ev.button!==0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     const a=ev.target.closest('a[href]'); if(!canRoute(a)) return;
     ev.preventDefault();
     if(a.href===location.href)return;
-    try { saveScroll();history.pushState({scrollY:0},'',a.href); } catch { location.href=a.href; return; } render();scrollTo(0,0);main.focus({preventScroll:true});
+    try { saveScroll();history.pushState({scrollY:0},'',a.href); } catch { location.href=a.href; return; }
+    if (!await ensurePageData(a.href)) return;
+    render();scrollTo(0,0);main.focus({preventScroll:true});
   });
-  window.addEventListener('popstate',()=>{render();if(page==='stories'&&history.state?.lang===lang){const search=document.querySelector('#search'),cat=document.querySelector('#category');search.value=history.state.query||'';cat.value=history.state.category||'';search.dispatchEvent(new Event('input'));}scrollTo(0,history.state?.scrollY||0);});
+  window.addEventListener('popstate',async()=>{if(!await ensurePageData(location.href))return;render();if(page==='stories'&&history.state?.lang===lang){const search=document.querySelector('#search'),cat=document.querySelector('#category');search.value=history.state.query||'';cat.value=history.state.category||'';search.dispatchEvent(new Event('input'));}scrollTo(0,history.state?.scrollY||0);});
   window.addEventListener('pagehide',saveScroll);
   document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){document.querySelector('#navlinks').classList.remove('open');document.querySelector('#menu').setAttribute('aria-expanded','false');}});
   render();
 })();
+}).catch(error => {
+  console.error('Unable to initialize page data.', error);
+  const main = document.querySelector('#main');
+  if (main) main.textContent = 'Page data could not be loaded. Please refresh the page.';
+});
