@@ -2,13 +2,37 @@
 
 Open the `data` folder in VS Code. All files are UTF-8. Each story, book, interview, and audiobook chapter has its own JavaScript file under its collection folder. Keep existing IDs unchanged and use a unique ID for each new entry. Text inside quotes must escape literal double quotes as `\"` and use `\n` for line breaks.
 
-To add an entry, create the next numbered file in the appropriate folder using the examples below. Then add a `<script defer src="data/..."></script>` tag for it to **every HTML page**, after `data/site.js` and before `assets/js/ui.js`. Keep these tags in numerical order. Each entry script appends its object to the corresponding global collection.
+To add an entry, create the next numbered file in the appropriate folder using the examples below, then add its path to that collection in `data/manifest.js`. No HTML changes are needed. Each entry script appends its object to the corresponding global collection. Pages load only their relevant collection; the home page loads all collections, while a detail page loads the collection selected by its URL.
 
-## Add a story — `data/stories/story_04.js`
+## Add a story — `data/stories/story_05.js`
 ```js
 window.STORIES = window.STORIES || [];
 window.STORIES.push({
-  id: "story-004",
+    "id": "Story-01",
+    "title": "ನಾ ಕಂಡ ಕೈಲಾಸ - ಒಂದು ಆಧ್ಯಾತ್ಮಿಕ ಪಯಣ",
+    "category": "ಆಧ್ಯಾತ್ಮಿಕ",
+    "date": "2026-08-18",
+    "minutes": 12,
+    "image": "assets/images/stories/kailas/Kailasa.jpeg",
+    "excerpt": "ಕೈಲಾಸ-ಮಾನಸಸರೋವರ ಯಾತ್ರೆ: ಭಕ್ತಿ, ಸಾಹಸ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಅನುಭವಗಳ ಅವಿಸ್ಮರಣೀಯ ಪಯಣ.",
+    "body": [
+      "**ಕಥಾಸಾರ:**",
+      "ಓಂ ನಮಃ ಶಿವಾಯ...!"
+    ],
+    "comments": [],
+    "en": {
+      "title": "Kailash - My Spiritual Journey",
+      "category": "spiritual",
+      "excerpt": "A profound pilgrimage of devotion, adventure, natural beauty and spiritual experience.",
+      "body": [
+        "With gratitude and thanks... Om Namah Shivaya...! 🙏"
+      ]
+    }
+  });
+
+window.STORIES = window.STORIES || [];
+window.STORIES.push({
+  id: "Story-04",
   title: "ಹೊಸ ಕಥೆಯ ಶೀರ್ಷಿಕೆ",
   category: "ಪ್ರವಾಸ",
   date: "2026-12-13",
