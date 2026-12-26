@@ -1,88 +1,109 @@
-# ಅಕ್ಷರಯಾನ · Aksharayana
-A minimal Kannada-first author website. All content is stored in editable JavaScript arrays; no database, Firebase, CMS, backend, npm, build process or user registration. Comments are display-only and added manually by the maintainer.
+# Aksharayana | ಅಕ್ಷರಯಾನ
 
-All sample names, dates, titles, text, images and comments are placeholders. Replace them before public launch. No real purchase, interview, audio or contact links are supplied.
+A bilingual Kannada and English literary website for Sreenivasa MG Panibhate, featuring travelogues, stories, books, photographs and author information.
 
-## Preview
-Extract the ZIP, open the `aksharayana` folder in VS Code and double-click `index.html`, or use a local static server:
+**Official project:** [Aksharayana](https://xxyyzz.github.ioauthor-blog//)
 
-```powershell
-py -m http.server 8000
-```
-Open http://localhost:8000. Stop with Ctrl+C. No installation is needed beyond Python for the optional local server. Google Fonts are optional external resources; local fallback fonts are used if unavailable. YouTube thumbnails require internet when video URLs are configured.
+## 1. Run locally
 
-## Edit content (all in `data/`)
-| File | Purpose |
-|---|---|
-| `site.js` | Site name, biography, author image, homepage text, contact and social links |
-| `stories.js` | Story entries and comments |
-| `books.js` | Book entries, Amazon URL and comments |
-| `interviews.js` | YouTube links and comments |
-| `audiobooks.js` | Chapter numbers, listening links and comments |
+Requirements: Node.js 22.12 or newer (Node.js 22 LTS recommended), npm and Git (optional if downloading a ZIP).
 
-Duplicate one complete `{ ... },` entry in the relevant array, then edit the values. Keep unique, stable `id` values (letters, digits, hyphens recommended). Save files as UTF-8 for Kannada. Add images in `assets/images/` and reference them by path, e.g. `assets/images/my-book.jpg`. Use the existing sample structure. See `CONTENT_GUIDE.md` for copy-ready templates.
+Download this repository using **Code → Download ZIP**, extract it and open a terminal in the folder containing `package.json`.
 
-Comments are manually curated: obtain permission from the reader to publish their name and words, then add to the relevant entry's `comments` array. Never add private contact details or unpublished manuscripts to a public repo. No reader data is collected by the site itself.
-
-## Publish to GitHub Pages (PowerShell / VS Code terminal)
-Run from the extracted `aksharayana` folder (the folder containing `index.html`). Use a new repo name if this one already exists:
-
-```powershell
-git init -b main
-git add .
-git commit -m "Initial Kannada author website"
-gh auth login
-gh repo create kannada-author-blog --public --source=. --remote=origin --push
+```bash
+npm ci
+npm run dev
 ```
 
-In the new repository on GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main → /(root) → Save**. GitHub displays the published address when deployment completes. Typical URL: `https://YOUR-USERNAME.github.io/kannada-author-blog/`. The `.nojekyll` file tells GitHub Pages to serve static assets without Jekyll processing. All website paths are relative, so repository subpath hosting works.
+Open `http://localhost:5173/`.
 
-For later edits:
+To build and preview the production website:
 
-```powershell
-git add .
-git commit -m "Update author website content"
-git push
+```bash
+npm run build
+npm run preview
 ```
 
-## Structure
-```
-index.html             Homepage
-about.html             Author biography
-stories.html           Story listing/search
-library.html           Books
-interviews.html        Video cards
-audiobooks.html       Numbered audio tiles
-detail.html           Individual entry + manually published comments
-contact.html           Optional contact page
-404.html               Not-found page
-assets/css/style.css   Theme and responsive layout
-assets/js/app.js       Rendering and simple browser interactions
-assets/images/         Replaceable SVG sample artwork
-data/                  Editable content blocks
-CONTENT_GUIDE.md       Copy/paste entry templates
+Open the URL printed by Vite, including its configured base path (normally `http://localhost:4173author-blog//`). The build output is generated in `dist/`.
+
+## 2. Host on your own GitHub account
+
+You can use any GitHub username and any repository name. Changing the repository name changes the website URL, not the Aksharayana brand displayed on the website.
+
+For example, a user named `john123` with a repository named `my-blog` will get:
+
+```text
+https://john123.github.io/my-blog/
 ```
 
-## Limitations
-- This is a JavaScript-rendered static website. Readers need JavaScript enabled. Detail pages use query URLs, so per-entry SEO and link previews are limited compared with a static generator.
-- Comments cannot be submitted on the website; no online moderation dashboard or accounts exist.
-- Links remain disabled until real URLs are provided. Audio and interview media are external links, not hosted or embedded players.
-- Theme and reading size are saved locally in the reader's browser. No tracking or analytics are included.
-- Custom domain and actual GitHub deployment are not configured in the ZIP.
+### Step A — Get the code
 
-## v1.1 — Faster navigation and English
+- **Fork:** Click **Fork** on the original repository and choose your repository name. Clone the fork or download it as a ZIP to edit it.
+- **New repository:** Download and extract the ZIP, create a public GitHub repository with any available name, and upload the project contents, not the enclosing folder. Make sure the hidden `.github/workflows/` directory is included. Do not upload `node_modules/` or `dist/`.
 
-- Internal page and content links now use the History API to update the URL and render the destination in the existing document. Direct links and ordinary new-tab clicks still work. Browsers that restrict History API navigation for local files fall back to a normal page load; use `python -m http.server 8000` to test.
-- Removed vertical hover movement and shortened remaining card/button transitions to 80 ms. External font stylesheets no longer block initial rendering. The site's original colors are unchanged.
-- The English / ಕನ್ನಡ switch translates the interface and displays the optional `en` fields in the data files. All original sample text has English translations. Kannada remains the default; the browser remembers the selection. New content requires an editor-supplied translation, otherwise the original Kannada appears. No Firebase, CMS, translation API or build process is needed.
-- Browser back/forward restores story search and filter state when the language matches.
+### Step B — Set your deployment address
 
-### Updating an existing v1.0 repository
+The current project has deployment addresses configured for `srirakshamsauthor-blog/`. Update them before deploying under another name.
 
-Back up your current repository first. If you already replaced any sample content, **do not overwrite your `data/` or `assets/images/` folders**. Copy the updated HTML files, `assets/css/style.css`, `assets/js/app.js`, `assets/js/ui.js`, and documentation from v1.1. Your previous data fields are compatible; add `en` objects to your actual entries using `CONTENT_GUIDE.md`. If you have not changed any sample content, you can replace all supplied files with v1.1. Preserve `.git` and any other custom files.
+Using the example `john123/my-blog`:
 
-Test locally, then run `git add .`, `git commit -m "Improve navigation and add English language option"`, and `git push` in the existing repository. Do not initialize a new repository.
+| File | What to change |
+| --- | --- |
+| `vite.config.js` | Change the production base from `author-blog//` to `/my-blog/`. Keep the development base `/`. |
+| `scripts/generate-static-routes.mjs` | Change the default `BASE_PATH` to `/my-blog/` and the default site URL host to `https://john123.github.io`. |
+| `src/components/RouteMetaManager.jsx` | Set `SITE_ORIGIN` to `https://john123.github.io/my-blog` (no trailing slash). |
+| `index.html` | Replace the original GitHub Pages URL with `https://john123.github.io/my-blog/`, preserving the remaining path for images, pages and SEO metadata. |
+| `CONTENT_GUIDE.md` | Update the documented deployment URL. |
 
-### Verification scope
+Replace the example username and repository name with your actual values. For a GitHub user-site repository named `USERNAME.github.io`, use `/` as the base path instead. The React Router and image helpers already use Vite's base URL; avoid adding separate hardcoded paths to them.
 
-JavaScript syntax, rendered Kannada/English content, card click handling, simulated browser history, search/filter state, reading controls, dark mode and layouts from 320 to 1440 px were checked in an isolated Chromium document. The test environment blocked direct URL navigation and external fonts, so real History API integration, actual font rendering and live network timings must be verified on the deployed site. No live deployment was performed.
+Search for references to the previous GitHub Pages URL in the source, and update deployment-related references only. Keep the author's name, website branding, story attributions and other external links unchanged.
+
+Run `npm ci` and `npm run build` to confirm the configuration. Commit and push the changes to the `main` branch (or upload the changed files to your fork/repository).
+
+### Step C — Deploy with GitHub Actions
+
+1. Open your GitHub repository.
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to **GitHub Actions**, not **Deploy from a branch**. A branch-based deployment of the uncompiled React source can show a blank page.
+4. Go to **Actions**. Enable workflows if GitHub asks you to do so, especially on a fork.
+5. Select **Deploy Aksharayana to GitHub Pages**, then **Run workflow** on `main`. The existing workflow builds the site and publishes `dist/`.
+6. Wait for the build and deploy jobs to succeed. Use the published URL shown by GitHub Pages.
+
+Future pushes to `main` initiate a new deployment automatically. You do not need to upload `dist/` manually.
+
+### Step D — Verify the live website
+
+Check the homepage, stories, book and about pages on desktop and mobile. Open a story directly by URL and refresh it. Verify photographs and navigation load without missing assets or critical console errors.
+
+## 3. Update website content
+
+| Content | Location |
+| --- | --- |
+| Author profile and contact details | `src/data/site.js` |
+| Stories | `src/data/stories/` |
+| Books | `src/data/books.js` |
+| Road to London | `src/data/roadToLondon.js` |
+| Interviews | `src/data/interviews.js` |
+| Audiobooks | `src/data/audiobooks.js` |
+| Photographs and public assets | `public/images/` |
+
+To add a story, copy `src/data/stories/_story_template.js`, give it a unique filename and ID, and fill in the content. Reference photographs relative to `public/`, without a leading slash. Read [CONTENT_GUIDE.md](CONTENT_GUIDE.md) for the complete publishing instructions.
+
+## 4. Troubleshooting
+
+| Problem | Solution |
+| --- | --- |
+| Blank website | Verify the deployment source is GitHub Actions and the production base matches the repository name. |
+| CSS, JavaScript or pictures return 404 | Recheck `vite.config.js`, asset paths and the deployed build. |
+| Direct story URLs return errors | Confirm the static route generator ran after Vite and `dist/404.html` was generated. |
+| Workflow fails | Open Actions, inspect the failing build or deploy step, and confirm Pages is enabled. |
+| Old website still appears | Wait for deployment to complete, then hard-refresh or load it in a private browser window. |
+
+## 5. Credits and permissions
+
+Aksharayana (ಅಕ್ಷರಯಾನ) — Sreenivasa MG Panibhate / PANIBHATE Publications.
+
+Built with React, Vite, React Router, Three.js and Lenis. No database or backend server is required for the current static website.
+
+Public access to the repository does not itself grant permission to republish its literary works, photographs, branding or source code. Obtain permission from the relevant rights holders before redistribution or independent hosting. Preserve the original author and publisher credits.

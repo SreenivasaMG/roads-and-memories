@@ -1,161 +1,73 @@
-# Content editing guide
+# Aksharayana (ಅಕ್ಷರಯಾನ) — Author Publishing & Deployment Guide
 
-Open the `data` folder in VS Code. All files are UTF-8. Each story, book, interview, and audiobook chapter has its own JavaScript file under its collection folder. Keep existing IDs unchanged and use a unique ID for each new entry. Text inside quotes must escape literal double quotes as `\"` and use `\n` for line breaks.
+All site data lives in plain ES modules under `src/data/`. No CMS, database, or HTML editing is needed.
 
-To add an entry, create the next numbered file in the appropriate folder using the examples below, then add its path to that collection in `data/manifest.js`. No HTML changes are needed. Each entry script appends its object to the corresponding global collection. Pages load only their relevant collection; the home page loads all collections, while a detail page loads the collection selected by its URL.
+---
 
-## Add a story — `data/stories/story_05.js`
-```js
-window.STORIES = window.STORIES || [];
-window.STORIES.push({
-    "id": "Story-01",
-    "title": "ನಾ ಕಂಡ ಕೈಲಾಸ - ಒಂದು ಆಧ್ಯಾತ್ಮಿಕ ಪಯಣ",
-    "category": "ಆಧ್ಯಾತ್ಮಿಕ",
-    "date": "2026-08-18",
-    "minutes": 12,
-    "image": "assets/images/stories/kailas/Kailasa.jpeg",
-    "excerpt": "ಕೈಲಾಸ-ಮಾನಸಸರೋವರ ಯಾತ್ರೆ: ಭಕ್ತಿ, ಸಾಹಸ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಅನುಭವಗಳ ಅವಿಸ್ಮರಣೀಯ ಪಯಣ.",
-    "body": [
-      "**ಕಥಾಸಾರ:**",
-      "ಓಂ ನಮಃ ಶಿವಾಯ...!"
-    ],
-    "comments": [],
-    "en": {
-      "title": "Kailash - My Spiritual Journey",
-      "category": "spiritual",
-      "excerpt": "A profound pilgrimage of devotion, adventure, natural beauty and spiritual experience.",
-      "body": [
-        "With gratitude and thanks... Om Namah Shivaya...! 🙏"
-      ]
-    }
-  });
+## Five `AUTHOR_TODO` Fill-In Points
 
-window.STORIES = window.STORIES || [];
-window.STORIES.push({
-  id: "Story-04",
-  title: "ಹೊಸ ಕಥೆಯ ಶೀರ್ಷಿಕೆ",
-  category: "ಪ್ರವಾಸ",
-  date: "2026-12-13",
-  minutes: 5,
-  image: "assets/images/path.svg",
-  excerpt: "ಕಥೆಯ ಕಿರು ಪರಿಚಯ.",
-  body: [
-    "ಮೊದಲ ಪ್ಯಾರಾಗ್ರಾಫ್.",
-    "ಎರಡನೇ ಪ್ಯಾರಾಗ್ರಾಫ್."
-  ],
-  comments: []
-});
-```
-Stories sort newest first by `date`; use YYYY-MM-DD. Each string in `body` is a paragraph.
+| # | Where | What to fill in | Current state while empty |
+| --- | --- | --- | --- |
+| 1 | `src/data/site.js` → `SITE.author.photo` | Real author portrait photo path under `public/images/` (e.g. `'images/author.jpg'`) | Displays pure typographic monogram plate on Homepage & `/about` |
+| 2 | `src/data/site.js` → `SITE.author.biography` & `en.biography` | Approved biography paragraphs (`string[]`) | Shows `SITE.author.intro` cleanly on `/about` |
+| 3 | `src/data/site.js` → `SITE.author.email` & `links` | Official correspondence email & public social links | `/contact` displays a discreet correspondence note |
+| 4 | `src/data/roadToLondon.js` → `gallery`, `itinerary`, `excerpts` | Real expedition photos, verified day/city stops, approved excerpts | Sections stay hidden cleanly on `/road-to-london` |
+| 5 | `src/data/interviews.js` & `src/data/audiobooks.js` | Real YouTube links & audiobook MP3/chapter items | Teaser stays hidden on Homepage; Watch & Listen tab shows “ಶೀಘ್ರದಲ್ಲೇ / Coming Soon” |
 
-## Add a book — `data/books/book_02.js`
-```js
-window.BOOKS = window.BOOKS || [];
-window.BOOKS.push({
-  id: "book-002",
-  title: "ಪುಸ್ತಕದ ಹೆಸರು",
-  genre: "ಪ್ರವಾಸ ಕಥನ",
-  year: "", publisher: "", pages: "", isbn: "",
-  image: "assets/images/book.svg",
-  purchaseUrl: "", // paste the full https:// Amazon link
-  excerpt: "ಪುಸ್ತಕದ ಪರಿಚಯ.",
-  body: ["ಪುಸ್ತಕದ ಸಾರಾಂಶ."],
-  comments: []
-});
-```
+---
 
-## Add an interview — `data/interviews/interview_03.js`
-```js
-window.INTERVIEWS = window.INTERVIEWS || [];
-window.INTERVIEWS.push({
-  id: "interview-003",
-  title: "ಸಂದರ್ಶನದ ಹೆಸರು",
-  channel: "ವಾಹಿನಿಯ ಹೆಸರು",
-  date: "2026-12-13",
-  url: "", // paste actual YouTube URL
-  image: "", // automatically uses thumbnail if URL is valid
-  excerpt: "ಸಂದರ್ಶನದ ಕಿರು ಪರಿಚಯ.",
-  body: ["ಸಂದರ್ಶನದ ವಿವರಗಳು."],
-  comments: []
-});
+## 1. Zero-Boilerplate Story Uploads (`src/data/stories/`)
+
+`src/data/stories/index.js` automatically discovers every `*.js` file inside `src/data/stories/` (excluding `index.js` and files starting with `_`) and sorts entries newest-to-oldest. The post-build script (`scripts/generate-static-routes.mjs`) also reads the same folder to generate individual SEO/Open Graph HTML entry pages and `sitemap.xml` entries automatically.
+
+1. Copy [`src/data/stories/_story_template.js`](src/data/stories/_story_template.js) to e.g. `src/data/stories/story_04.js`.
+2. Set a unique `id` (e.g. `'Story-04'`), ISO `date` (`'2026-12-30'`), `category`, `title`, and `excerpt`.
+3. Do not include personal phone numbers or private contact details in story bylines.
+4. Place story photographs under `public/images/stories/<story-folder>/` and reference them relative to `public/` **without leading slashes**:
+   ```js
+   image: 'images/stories/my-trip/Cover.jpg',
+   ```
+5. Inside `body` (and `en.body`), use plain strings with these supported constructs:
+   - Inline bold: `'ಈ ಪದವನ್ನು **ದಪ್ಪಕ್ಷರದಲ್ಲಿ** ತೋರಿಸಿ.'`
+   - Subheadings in Table of Contents: `'**ಮೊದಲ ಅಧ್ಯಾಯ**'` on its own line (`ಕಥಾಸಾರ:`, `ಲೇಖಕ:`, `Story Summary:`, `Author:` are automatically kept out of the TOC)
+   - Horizontal divider: `'---'` on its own line
+   - Lists: consecutive `'- ಅಂಶ'` lines (`<ul>`) or `'1. ಅಂಶ'` lines (`<ol>`)
+   - Inline images with automatic lightbox & filename caption:
+     ```js
+     '__IMAGE__:images/stories/kailas/Kailash Parvat - West Side.jpeg'
+     ```
+     Leave `image: ''` to render in the print-book typographic layout.
+6. Leave `en.body: []` if English translation is not ready yet — `/stories/:id` falls back automatically to the Kannada body with the subtle untranslated notice.
+
+---
+
+## 2. Interviews (`src/data/interviews.js`) & Audiobooks (`src/data/audiobooks.js`)
+
+- Copy the commented object template inside [`src/data/interviews.js`](src/data/interviews.js) into the exported `interviews` array. Leaving `image: ''` pulls the YouTube thumbnail automatically when `url` is a valid YouTube link.
+- Copy the commented template inside [`src/data/audiobooks.js`](src/data/audiobooks.js) into `audiobooks`. Chapters group by `book` and sort numerically by `number` (`1, 2, 10`).
+
+---
+
+## 3. Book Metadata & Verified Road to London Facts
+
+- `src/data/books.js`, `src/data/site.js`, and `src/data/roadToLondon.js` hold *Driving the Dream... Road to London: A Thrilling Travelogue!* (`75 Days · 19,354 km · 20 Countries`, 456 pages, 14 August 2025, `PANIBHATE Publications`, `ISBN-13: 9789334367980`). Publisher, publication date, page count, and ISBN-13 are displayed inside `/road-to-london`'s Edition Details ledger while keeping the Homepage book card uncluttered.
+- **Future bundle optimization:** `src/data/stories/index.js` eagerly imports `story_*.js` via `import.meta.glob` so publishing stays one-file-per-story with synchronous metadata search and zero async reader flicker (`~151 kB` gz total main chunk for 3 stories). If the archive grows beyond ~15–20 long stories, split story metadata and full bodies at build time while preserving the single-file authoring format.
+
+---
+
+## 4. Build & GitHub Pages Deployment
+
+The production build targets `https://srirakshams.github.ioauthor-blog//` via `base` in [`vite.config.js`](vite.config.js) (`/` in local `npm run dev`). Override with `VITE_BASE_PATH` if deploying to a custom domain or different subpath.
+
+```powershell
+npm ci
+npm run build
+npm run preview
 ```
 
-## Add an audiobook chapter — `data/audiobooks/audiobook_05.js`
-```js
-window.AUDIOBOOKS = window.AUDIOBOOKS || [];
-window.AUDIOBOOKS.push({
-  id: "travelogue-05",
-  book: "ಪಯಣದ ನೆನಪುಗಳು",
-  number: 5,
-  title: "ಅಧ್ಯಾಯದ ಹೆಸರು",
-  duration: "12 ನಿಮಿಷ",
-  url: "", // paste actual listening URL
-  excerpt: "ಅಧ್ಯಾಯದ ಪರಿಚಯ.",
-  body: [],
-  comments: []
-});
-```
-The `book` value groups chapters; `number` sorts them. Give each chapter a unique ID, including across different books.
+`npm run build` runs Vite followed by [`scripts/generate-static-routes.mjs`](scripts/generate-static-routes.mjs), generating:
+- Per-route static HTML pages with Open Graph, canonical links, and JSON-LD structured data for `/road-to-london`, `/stories`, `/stories/<id>`, `/books`, `/watch-listen`, `/about`, and `/contact`
+- Legacy redirect HTML pages (`stories.html`, `detail.html`, `library.html`, `interviews.html`, `audiobooks.html`, `about.html`, `contact.html`)
+- `404.html` SPA fallback, `.nojekyll`, `robots.txt`, and `sitemap.xml`
 
-`data/site.js` remains a single site configuration object and is not part of these collections.
-
-## Add comments to ANY entry
-Replace `comments: []` in the chosen story, book, video, or audio chapter with:
-```js
-comments: [
-  { name: "ಓದುಗರ ಹೆಸರು", date: "2026-12-13", text: "ಓದುಗರ ಅಭಿಪ್ರಾಯ ಇಲ್ಲಿ." },
-  { name: "ಇನ್ನೊಬ್ಬ ಓದುಗ", date: "2026-12-14", text: "ಮತ್ತೊಂದು ಅಭಿಪ್ರಾಯ." },
-],
-```
-Copy the single-line comment block for each additional reader. Remove sample comments before launch. A blank date is allowed. No online submission form exists. Names and comments are displayed as plain text, not executable HTML.
-
-## Change author, photos, colors
-- `data/site.js`: replace the author name, tagline, bio, email, website title, and social links.
-- `assets/images/`: put actual photos and covers here. In `data/site.js` or the entry file, set `image` or `photo` to the relative path.
-- `assets/css/style.css`: edit the CSS variables at the top for theme changes.
-- The HTML page titles contain the placeholder site name; replace `ಅಕ್ಷರಯಾನ` in each `.html` file when rebranding. Detail page titles update automatically from the data.
-
-## Verify after every edit
-Open the website locally, check the relevant list and detail page, and check any external URL. If the page becomes blank, open the browser DevTools console (F12); a missing comma or quote in a data file is the usual cause. Commit and push only after checking.
-
-## English translations (v1.1)
-
-Kannada is the original and default language. The header's English / ಕನ್ನಡ button changes the displayed language and remembers the choice in browser storage. No network translation service is used.
-
-For each new entry, keep the existing Kannada fields and add an optional `en` object in the **same** entry. For example:
-
-```js
-{
-  id: "new-story",
-  title: "ಹೊಸ ಕಥೆ",
-  category: "ಪ್ರವಾಸ",
-  date: "2026-12-13",
-  minutes: 5,
-  image: "assets/images/path.svg",
-  excerpt: "ಕಥೆಯ ಕಿರು ಪರಿಚಯ.",
-  body: ["ಮೊದಲ ಪ್ಯಾರಾಗ್ರಾಫ್."],
-  comments: [
-    {
-      name: "ರಮೇಶ್",
-      date: "2026-12-13",
-      text: "ಸುಂದರವಾದ ಬರಹ.",
-      en: { name: "Ramesh", text: "Beautiful writing." }
-    }
-  ],
-  en: {
-    title: "New Story",
-    category: "Travel",
-    excerpt: "A short introduction to the story.",
-    body: ["The first paragraph."]
-  }
-},
-```
-
-- Books: optional `en` keys: `title`, `genre`, `excerpt`, `body`, `publisher`.
-- Interviews: optional `en` keys: `title`, `channel`, `excerpt`, `body`.
-- Audio chapters: optional `en` keys: `book`, `title`, `duration`, `excerpt`, `body`. Use the same translated book name on all chapters of a book.
-- Reader comments: optional `en` keys: `name`, `text`. Keep the comment date outside `en`.
-- Author / home: use the sample `en` objects in `data/site.js`, `author.en` and `hero.en`.
-- Do not put IDs, dates, URLs, images or comment arrays in `en`. Leave those shared fields outside the translation object.
-
-If an English field is absent or empty, Kannada is displayed instead. A notice on English pages indicates when Kannada text remains in the main content. Update or remove the sample English translation whenever replacing its Kannada text, so old translations do not appear alongside new content. No automatic translation of new writing, text inside images, audio or YouTube videos is provided.
+Automated deployment is preconfigured in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) (push to `main` or manual `workflow_dispatch`). In GitHub repository **Settings → Pages**, set **Source** to **GitHub Actions** before your first approved push.

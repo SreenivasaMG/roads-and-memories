@@ -1,0 +1,77 @@
+/* Aksharayana (ಅಕ್ಷರಯಾನ) — Sunlit Linen & Clocktower Dusk Design Tokens */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Daylight — "Sunlit Linen" (richer, sunlit, handcrafted) */
+  --bg: #FAF5EA;
+  --surface: #F1E7D3;
+  --surface-elevated: #FDF9F0;
+  --primary: #1B3B2F;
+  --secondary: #6B8E71;
+  --accent: #C9633A;
+  --gold: #D89B3C;
+  --text: #26241F;
+  --muted: #5A564C;
+  --divider: #DFD2B8;
+  --divider-strong: #C9B796;
+  --on-primary: #FAF5EA;
+  --on-accent: #FDF9F0;
+
+  /* Warm sunlit elevation shadows (tactile pressed linen, zero SaaS gloss) */
+  --paper-shadow: 0 22px 54px -32px rgba(27, 59, 47, 0.24), 0 6px 18px -12px rgba(27, 59, 47, 0.12);
+  --book-shadow: 14px 20px 38px -14px rgba(27, 59, 47, 0.28), 3px 6px 12px -4px rgba(27, 59, 47, 0.14);
+
+  /* Lightweight tiled woven linen CSS background (no fixed layer or mix-blend-mode tax) */
+  --linen-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M2 0v24M10 0v24M18 0v24' stroke='%233A3224' stroke-opacity='.032' stroke-width='.7'/%3E%3Cpath d='M6 0v24M14 0v24M22 0v24' stroke='%233A3224' stroke-opacity='.02' stroke-width='.6'/%3E%3Cpath d='M0 3h24M0 15h24M0 23h24' stroke='%233A3224' stroke-opacity='.028' stroke-width='.65'/%3E%3Cpath d='M0 7h24' stroke='%233A3224' stroke-opacity='.035' stroke-width='.75'/%3E%3Cpath d='M0 11h24M0 19h24' stroke='%233A3224' stroke-opacity='.019' stroke-width='.55'/%3E%3Crect x='9' y='6' width='2' height='2' fill='%233A3224' fill-opacity='.016'/%3E%3Crect x='17' y='14' width='2' height='2' fill='%233A3224' fill-opacity='.014'/%3E%3C/svg%3E");
+  --scene-bg-hex: #FAF5EA;
+
+  /* Elevated Literary Font Families */
+  --font-kn-serif: 'Tiro Kannada', Georgia, serif;
+  --font-kn-sans: 'Noto Sans Kannada', sans-serif;
+  --font-en-serif: 'Fraunces', Georgia, serif;
+  --font-en-sans: 'Newsreader', Georgia, serif;
+
+  /* Continuous Squircle Radii */
+  --radius-btn: 26px;
+  --radius-squircle-sm: 24px;
+  --radius-squircle: 30px;
+  --radius-squircle-lg: 38px;
+
+  /* Motion & Fluidity */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-reveal: 820ms;
+  --duration-fast: 380ms;
+  --duration-theme: 620ms;
+
+  /* Editorial Layout Measures */
+  --container-max: 1240px;
+  --reading-max: 740px;
+  --header-height: 82px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Evening — "Clocktower Dusk" */
+  --bg: #121A17;
+  --surface: #1B2621;
+  --surface-elevated: #223029;
+  --primary: #F4EDE0;
+  --secondary: #85A98B;
+  --accent: #DE7B54;
+  --gold: #F0B454;
+  --text: #EFE8DA;
+  --muted: #A6B0A4;
+  --divider: #2A3832;
+  --divider-strong: #3B4E46;
+  --on-primary: #121A17;
+  --on-accent: #121A17;
+
+  --paper-shadow: 0 24px 56px -26px rgba(0, 0, 0, 0.58), 0 8px 18px -10px rgba(0, 0, 0, 0.42);
+  --book-shadow: 16px 22px 42px -14px rgba(0, 0, 0, 0.65), 3px 6px 14px -4px rgba(0, 0, 0, 0.45);
+
+  --linen-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M2 0v24M10 0v24M18 0v24' stroke='%23EFE8DA' stroke-opacity='.025' stroke-width='.7'/%3E%3Cpath d='M6 0v24M14 0v24M22 0v24' stroke='%23EFE8DA' stroke-opacity='.016' stroke-width='.6'/%3E%3Cpath d='M0 3h24M0 15h24M0 23h24' stroke='%23EFE8DA' stroke-opacity='.022' stroke-width='.65'/%3E%3Cpath d='M0 7h24' stroke='%23EFE8DA' stroke-opacity='.028' stroke-width='.75'/%3E%3Cpath d='M0 11h24M0 19h24' stroke='%23EFE8DA' stroke-opacity='.015' stroke-width='.55'/%3E%3Crect x='9' y='6' width='2' height='2' fill='%23EFE8DA' fill-opacity='.012'/%3E%3Crect x='17' y='14' width='2' height='2' fill='%23EFE8DA' fill-opacity='.011'/%3E%3C/svg%3E");
+  --scene-bg-hex: #121A17;
+}

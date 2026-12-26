@@ -1,0 +1,23 @@
+{
+  "name": "aksharayana-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ಅಕ್ಷರಯಾನ — Aksharayana | The Living Travelogue by Sreenivasa MG Panibhate",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/generate-static-routes.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lenis": "^1.3.32",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.6"
+  }
+}
