@@ -113,7 +113,7 @@ Copy the single-line comment block for each additional reader. Remove sample com
 - `data/site.js`: replace the author name, tagline, bio, email, website title, and social links.
 - `assets/images/`: put actual photos and covers here. In `data/site.js` or the entry file, set `image` or `photo` to the relative path.
 - `assets/css/style.css`: edit the CSS variables at the top for theme changes.
-- The HTML page titles contain the placeholder site name; replace `ಅಕ್ಷರಯಾನ` in each `.html` file when rebranding. Detail page titles update automatically from the data.
+- The HTML page titles contain the placeholder site name; replace `ಚಕ್ರಾಕ್ಷರ` in each `.html` file when rebranding. Detail page titles update automatically from the data.
 
 ## Verify after every edit
 Open the website locally, check the relevant list and detail page, and check any external URL. If the page becomes blank, open the browser DevTools console (F12); a missing comma or quote in a data file is the usual cause. Commit and push only after checking.

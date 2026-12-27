@@ -1,4 +1,4 @@
-# ಅಕ್ಷರಯಾನ · Aksharayana
+# ಚಕ್ರಾಕ್ಷರ · Chakrakshara
 A minimal Kannada-first author website. All content is stored in editable JavaScript arrays; no database, Firebase, CMS, backend, npm, build process or user registration. Comments are display-only and added manually by the maintainer.
 
 All sample names, dates, titles, text, images and comments are placeholders. Replace them before public launch. No real purchase, interview, audio or contact links are supplied.

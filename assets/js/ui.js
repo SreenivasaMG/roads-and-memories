@@ -83,7 +83,7 @@ window.UI_EN = {
   "ಸಂಪರ್ಕ": "Contact",
   "ಸಂಪರ್ಕ ವಿವರಗಳನ್ನು ಶೀಘ್ರದಲ್ಲೇ ಸೇರಿಸಲಾಗುವುದು.": "Contact details will be added soon.",
   "ಸಂಪರ್ಕಿಸಿ": "Get in touch",
-  "ಸಣ್ಣ ಕಥೆಗಳು": "Mini stories",
+  "ಸಣ್ಣ ಕಥೆಗಳು": "Stories",
   "ಸಾಹಿತ್ಯ, ಪ್ರವಾಸ ಮತ್ತು ಬರವಣಿಗೆ ಕುರಿತ ಮಾತುಕತೆಗಳು.": "Conversations about literature, travel and writing.",
   "ಹುಡುಕಾಟಕ್ಕೆ ಹೊಂದುವ ಕಥೆಗಳು ಸಿಗಲಿಲ್ಲ.": "No stories match your search.",
   "Amazon ನಲ್ಲಿ ಖರೀದಿಸಿ": "Buy on Amazon",
