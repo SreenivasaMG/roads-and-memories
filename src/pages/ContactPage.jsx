@@ -1,6 +1,12 @@
 import React from 'react';
 import { useApp } from '../context/AppContext.jsx';
-import { ROAD_TO_LONDON, SITE, SITE_IDENTITY } from '../data/site.js';
+import {
+  books,
+  ROAD_TO_LONDON_ENGLISH_BOOK_ID,
+  ROAD_TO_LONDON_KANNADA_BOOK_ID,
+} from '../data/books.js';
+import { audiobooks } from '../data/audiobooks.js';
+import { SITE, SITE_IDENTITY } from '../data/site.js';
 import { localizeField } from '../utils/i18n.js';
 import { EditorialDivider } from '../components/EditorialDivider.jsx';
 import { ExternalIcon } from '../components/EditorialIcons.jsx';
@@ -13,6 +19,9 @@ export function ContactPage() {
   const authorName = localizeField(SITE.author, 'name', lang).value;
   const email = String(SITE.author.email || SITE_IDENTITY.contactEmail || '').trim();
   const hasEmail = Boolean(email);
+  const kannadaBook = books.find((book) => book.id === ROAD_TO_LONDON_KANNADA_BOOK_ID);
+  const englishBook = books.find((book) => book.id === ROAD_TO_LONDON_ENGLISH_BOOK_ID);
+  const audiobookPurchaseUrl = audiobooks.find((chapter) => chapter.purchaseUrl)?.purchaseUrl;
   const links = Array.isArray(SITE.author.links) && SITE.author.links.length > 0
     ? SITE.author.links
     : SITE_IDENTITY.socialLinks;
@@ -38,15 +47,43 @@ export function ContactPage() {
               <dd>{SITE_IDENTITY.publisher}</dd>
             </div>
             <div className="biblio-item">
-              <dt>{ui.contact.editionLabel}</dt>
+              <dt>{ui.contact.kannadaBookLabel}</dt>
               <dd>
                 <a
-                  href={ROAD_TO_LONDON.amazonUrl}
+                  href={kannadaBook.purchaseUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="link-editorial"
                 >
                   <span>Amazon India</span>
+                  <ExternalIcon />
+                </a>
+              </dd>
+            </div>
+            <div className="biblio-item">
+              <dt>{ui.contact.englishBookLabel}</dt>
+              <dd>
+                <a
+                  href={englishBook.purchaseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-editorial"
+                >
+                  <span>Amazon India</span>
+                  <ExternalIcon />
+                </a>
+              </dd>
+            </div>
+            <div className="biblio-item">
+              <dt>{ui.contact.audiobookLabel}</dt>
+              <dd>
+                <a
+                  href={audiobookPurchaseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-editorial"
+                >
+                  <span>MyLang.in</span>
                   <ExternalIcon />
                 </a>
               </dd>

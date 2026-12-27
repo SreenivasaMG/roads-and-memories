@@ -9,7 +9,7 @@ export function DioramaPhotoFallback({
   theme = 'light',
   imagePath = 'images/stories/kailas/Kailasa.jpeg',
   caption = 'Driving the Dream... Road to London · 75 Days · 19,354 km · 20 Countries',
-  label = 'Aksharayana expedition visual preview',
+  label = 'Chakrakshara expedition visual preview',
   variant = 'hero',
 }) {
   const src = resolvePublicAssetUrl(imagePath);

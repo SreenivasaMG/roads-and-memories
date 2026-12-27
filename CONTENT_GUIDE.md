@@ -1,4 +1,4 @@
-# Aksharayana (ಅಕ್ಷರಯಾನ) — Author Publishing & Deployment Guide
+# Chakrakshara (ಚಕ್ರಾಕ್ಷರ) — Author Publishing & Deployment Guide
 
 All site data lives in plain ES modules under `src/data/`. No CMS, database, or HTML editing is needed.
 
@@ -66,7 +66,7 @@ npm run preview
 ```
 
 `npm run build` runs Vite followed by [`scripts/generate-static-routes.mjs`](scripts/generate-static-routes.mjs), generating:
-- Per-route static HTML pages with Open Graph, canonical links, and JSON-LD structured data for `/road-to-london`, `/stories`, `/stories/<id>`, `/books`, `/watch-listen`, `/about`, and `/contact`
+- Per-route static HTML pages with Open Graph, canonical links, and JSON-LD structured data for `/road-to-london`, `/stories`, `/stories/<id>`, `/books`, `/watch-listen`, `/about`, `/contact`, and `/gallery`
 - Legacy redirect HTML pages (`stories.html`, `detail.html`, `library.html`, `interviews.html`, `audiobooks.html`, `about.html`, `contact.html`)
 - `404.html` SPA fallback, `.nojekyll`, `robots.txt`, and `sitemap.xml`
 

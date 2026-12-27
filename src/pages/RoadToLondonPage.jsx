@@ -1,7 +1,8 @@
 import React, { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext.jsx';
 import { roadToLondon } from '../data/roadToLondon.js';
-import { books } from '../data/books.js';
+import { books, ROAD_TO_LONDON_ENGLISH_BOOK_ID } from '../data/books.js';
 import { localizeItem } from '../utils/i18n.js';
 import { resolvePublicAssetUrl } from '../utils/media.js';
 import { BookCover } from '../components/BookCover.jsx';
@@ -11,11 +12,12 @@ import { RevealBlock } from '../components/RevealBlock.jsx';
 import { RoadToLondonParallax } from '../components/RoadToLondonParallax.jsx';
 import { RouteBanner } from '../components/RouteBanner.jsx';
 import { ExternalIcon } from '../components/EditorialIcons.jsx';
+import { BookMetadata } from '../components/BookMetadata.jsx';
 
 export function RoadToLondonPage() {
   const { lang, ui } = useApp();
   const heroRef = useRef(null);
-  const flagshipBook = books.find((b) => b.id === roadToLondon.id);
+  const flagshipBook = books.find((b) => b.id === ROAD_TO_LONDON_ENGLISH_BOOK_ID);
   const bookCopy = flagshipBook
     ? localizeItem(flagshipBook, ['title', 'excerpt'], lang).data
     : null;
@@ -102,7 +104,13 @@ export function RoadToLondonPage() {
             <h2 className="flagship-info__title">{roadToLondon.fullTitle}</h2>
             {bookCopy?.excerpt && <p className="flagship-info__desc">{bookCopy.excerpt}</p>}
 
-            <div className="stats-ledger">
+            <div>
+              <Link to="/stories?tab=books" className="link-editorial">
+                {ui.books.backToList}
+              </Link>
+            </div>
+
+            <div className="stats-ledger stats-ledger--three">
               <div className="stats-ledger__cell">
                 <span className="stats-ledger__value">{roadToLondon.expedition.days}</span>
                 <span className="stats-ledger__label">{ui.flagship.days}</span>
@@ -115,52 +123,39 @@ export function RoadToLondonPage() {
                 <span className="stats-ledger__value">{roadToLondon.expedition.countries}</span>
                 <span className="stats-ledger__label">{ui.flagship.countries}</span>
               </div>
-              <div className="stats-ledger__cell">
-                <span className="stats-ledger__value">{roadToLondon.pages}</span>
-                <span className="stats-ledger__label">{ui.flagship.pagesLabel}</span>
-              </div>
             </div>
 
-            <dl className="biblio-grid">
-              <div className="biblio-item">
-                <dt>{ui.flagship.fullNameLabel}</dt>
-                <dd>{roadToLondon.authorFullName}</dd>
-              </div>
-              <div className="biblio-item">
-                <dt>{ui.flagship.creditLabel}</dt>
-                <dd>{roadToLondon.authorCoverCredit}</dd>
-              </div>
-              <div className="biblio-item">
-                <dt>{ui.flagship.publisherLabel}</dt>
-                <dd>{roadToLondon.publisher}</dd>
-              </div>
-              <div className="biblio-item">
-                <dt>{ui.flagship.publishedLabel}</dt>
-                <dd>{ui.flagship.publishedValue}</dd>
-              </div>
-              <div className="biblio-item">
-                <dt>{ui.flagship.pagesLabel}</dt>
-                <dd>{roadToLondon.pages}</dd>
-              </div>
-              <div className="biblio-item">
-                <dt>{ui.flagship.isbnLabel}</dt>
-                <dd>{roadToLondon.isbn}</dd>
-              </div>
-              <div className="biblio-item">
-                <dt>{ui.flagship.costLabel}</dt>
-                <dd>{ui.flagship.costValue}</dd>
-              </div>
-              <div className="biblio-item">
-                <dt>{ui.flagship.route}</dt>
-                <dd>{ui.flagship.routeValue}</dd>
-              </div>
-              <div className="biblio-item">
-                <dt>{ui.flagship.vehicleLabel}</dt>
-                <dd>{ui.flagship.vehicleValue}</dd>
-              </div>
-            </dl>
+            {flagshipBook && (
+              <BookMetadata
+                book={flagshipBook}
+                publishedDate={ui.flagship.publishedValue}
+                pages={roadToLondon.pages}
+              >
+                <div className="biblio-item">
+                  <dt>{ui.flagship.costLabel}</dt>
+                  <dd>{ui.flagship.costValue}</dd>
+                </div>
+                <div className="biblio-item">
+                  <dt>{ui.flagship.route}</dt>
+                  <dd>{ui.flagship.routeValue}</dd>
+                </div>
+                <div className="biblio-item">
+                  <dt>{ui.flagship.vehicleLabel}</dt>
+                  <dd>{ui.flagship.vehicleValue}</dd>
+                </div>
+              </BookMetadata>
+            )}
 
             <div className="flagship-actions">
+              {flagshipBook?.samplePdf && (
+                <a
+                  href={resolvePublicAssetUrl(flagshipBook.samplePdf)}
+                  download
+                  className="btn-editorial btn-editorial--outline"
+                >
+                  <span>{ui.books.downloadSample}</span>
+                </a>
+              )}
               <a
                 href={roadToLondon.amazonUrl}
                 target="_blank"

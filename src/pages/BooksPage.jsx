@@ -1,19 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext.jsx';
-import { books } from '../data/books.js';
+import { books, ROAD_TO_LONDON_ENGLISH_BOOK_ID } from '../data/books.js';
 import { localizeItem } from '../utils/i18n.js';
 import { BookCover } from '../components/BookCover.jsx';
 import { UntranslatedNotice } from '../components/UntranslatedNotice.jsx';
 import { RevealBlock } from '../components/RevealBlock.jsx';
 import { ArrowRightIcon, ExternalIcon } from '../components/EditorialIcons.jsx';
+import { resolvePublicAssetUrl } from '../utils/media.js';
 
-export function BooksContent() {
+export function BooksContent({ bookList = books } = {}) {
   const { lang, ui } = useApp();
 
   return (
     <div>
-      {books.map((book, idx) => {
+      {bookList.map((book, idx) => {
         const { data, hasMissingTranslation } = localizeItem(
           book,
           ['title', 'genre', 'publishedDate', 'excerpt'],
@@ -24,8 +25,8 @@ export function BooksContent() {
             <BookCover
               src={book.image}
               alt={data.title}
-              title={book.id === 'road-to-london' ? 'Driving the Dream... Road to London' : data.title}
-              subtitle={book.id === 'road-to-london' ? 'A Thrilling Travelogue!' : data.genre}
+              title={book.id === ROAD_TO_LONDON_ENGLISH_BOOK_ID ? 'Driving the Dream... Road to London' : data.title}
+              subtitle={book.id === ROAD_TO_LONDON_ENGLISH_BOOK_ID ? 'A Thrilling Travelogue!' : data.genre}
               author="Sreenivasa M.G."
               spineLit
             />
@@ -51,12 +52,21 @@ export function BooksContent() {
 
               <div className="flagship-actions">
                 <Link
-                  to={book.id === 'road-to-london' ? '/road-to-london' : `/books/${book.id}`}
+                  to={book.id === ROAD_TO_LONDON_ENGLISH_BOOK_ID ? '/road-to-london' : `/books/${book.id}`}
                   className="btn-editorial"
                 >
                   <span>{ui.books.viewDetails}</span>
                   <ArrowRightIcon />
                 </Link>
+                {book.samplePdf && (
+                  <a
+                    href={resolvePublicAssetUrl(book.samplePdf)}
+                    download
+                    className="btn-editorial btn-editorial--outline"
+                  >
+                    <span>{ui.books.downloadSample}</span>
+                  </a>
+                )}
                 {book.purchaseUrl && (
                   <a
                     href={book.purchaseUrl}

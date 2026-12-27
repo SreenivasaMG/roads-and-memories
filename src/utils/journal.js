@@ -1,5 +1,5 @@
 /**
- * Pure 2D scalable journal utilities for Aksharayana.
+ * Pure 2D scalable journal utilities for Chakrakshara.
  * Zero external dependencies; tested via Node assertions.
  */
 

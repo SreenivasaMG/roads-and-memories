@@ -1,8 +1,11 @@
+export const ROAD_TO_LONDON_KANNADA_BOOK_ID = 'book_001';
+export const ROAD_TO_LONDON_ENGLISH_BOOK_ID = 'book_002';
+
 export const books = [
   {
-    "id": "book_001",
+    "id": ROAD_TO_LONDON_KANNADA_BOOK_ID,
     "subtitle1": "ಸ್ವಂತ ಕಾರಿನಲ್ಲಿ",
-    "title": "ಬೆಂಗಳೂರಿನಿಂದ ಲಂಡನ್‌ಗೆ,",
+    "title": "ಸ್ವಂತ ಕಾರಿನಲ್ಲಿ... ಬೆಂಗಳೂರಿನಿಂದ ಲಂಡನ್‌ಗೆ, ಒಂದು ರೋಚಕ ಪ್ರವಾಸ ಕಥನ!",
     "subtitle2": "ಒಂದು ರೋಚಕ ಪ್ರವಾಸ ಕಥನ!",
     "genre": "ಪ್ರವಾಸ ಕಥನ",
     "year": "2025",
@@ -27,11 +30,14 @@ export const books = [
       }
     ],
     "en": {
+      "title": "ಸ್ವಂತ ಕಾರಿನಲ್ಲಿ... ಬೆಂಗಳೂರಿನಿಂದ ಲಂಡನ್‌ಗೆ, ಒಂದು ರೋಚಕ ಪ್ರವಾಸ ಕಥನ!",
+      "genre": "Travelogue",
+      "excerpt": "ಈ ಪುಸ್ತಕವು ಒಂದು ವಿಶೇಷ ಪ್ರವಾಸ ಕಥನವಾಗಿದ್ದು, ದಂಪತಿಗಳು ಬೆಂಗಳೂರಿನಿಂದ ಲಂಡನ್‌ಗೆ ತಮ್ಮ ಸ್ವಂತ ಕಾರಿನಲ್ಲಿ ಸ್ವತಃ ಚಾಲನೆ ಮಾಡಿಕೊಂಡು, ಸುಮಾರು ೨೦ಕ್ಕೂ ಹೆಚ್ಚು ದೇಶಗಳನ್ನು, ೭೫ ದಿನಗಳಲ್ಲಿ ಸುಮಾರು ೧೯,೩೦೦ ಕಿ.ಮೀ. ಪ್ರಯಾಣಿಸಿರುವುದರ ಬಗ್ಗೆ ಬರೆದಿದ್ದಾರೆ. ಸ್ವತಃ ಪ್ರಯಾಣಿಕರೇ ಲೇಖಕರಾಗಿದ್ದು, ತಾವು ಕಂಡಂತಹ ಸ್ಥಳಗಳ ಮಾಹಿತಿ, ಹಾದು ಹೋಗುವಾಗ ನೋಡಿದಂತಹ ಪರಿಸರದ ಬಗ್ಗೆ ಪರಿಚಯಿಸುತ್ತಾ, ಹಾಗು ಈ ಅಂತರರಾಷ್ಟ್ರೀಯ ಪ್ರಯಾಣಕ್ಕೆ ಬೇಕಾಗುವ ಮಾಹಿತಿಗಳನ್ನು ಕಥಾರೂಪದಲ್ಲಿ ಕೊಡುತ್ತಾ, ನಮ್ಮನ್ನೂ ಸಹ ತಮ್ಮ ಪ್ರಯಾಣದೊಂದಿಗೆ ಕರೆದುಕೊಂಡು ಹೋಗುವಂತೆ ಪ್ರಸ್ತುತಪಡಿಸಿದ್ದಾರೆ. ಹಾಗೆಯೇ ಈ ಪ್ರಯಾಣಕ್ಕೆ ಮುಂಚಿತವಾಗಿ ನಡೆದ ತಯಾರಿ, ತೆಗೆದುಕೊಂಡ ನಿರ್ಧಾರಗಳ ಕುರಿತಾದ ಸಂಭಾಷಣೆಗಳು ಇತರರಿಗೆ ಸ್ಪೂರ್ತಿದಾಯಕವಾಗಿವೆ.",
       "body": []
     }
   },
   {
-    "id": "road-to-london",
+    "id": ROAD_TO_LONDON_ENGLISH_BOOK_ID,
     "subtitle1": "Driving the Dream,",
     "title": "Driving the Dream... Road to London: A Thrilling Travelogue!",
     "subtitle2": "A Thrilling Travelogue!",
@@ -60,6 +66,8 @@ export const books = [
     "en": {
       "body": [],
       "title": "Driving the Dream... Road to London: A Thrilling Travelogue!",
+      "excerpt": "This book is an extraordinary travelogue that chronicles the remarkable journey of a couple who set out from Bengaluru and drove their own car all the way to London, traversing more than 20 countries over 75 days and covering an incredible distance of approximately 19,300 kilometres. Written by the travellers themselves, the book offers a firsthand account of the destinations they explored, the diverse landscapes they witnessed, and the memorable experiences they gathered along the way. Through vivid descriptions and engaging storytelling, the authors take readers through each destination, sharing interesting insights and practical information essential for undertaking such an ambitious international road trip. Their narration brings the journey to life, making readers feel as though they are part of the adventure. Beyond the journey itself, the book also offers a glimpse into the extensive preparations, meticulous planning, and important decisions that shaped this remarkable expedition. The authors' experiences and conversations are both inspiring and thought-provoking, motivating readers to dream beyond boundaries, plan with confidence, and embrace the spirit of exploration.",
+      "genre": "Travelogue",
       "publishedDate": "14 August 2025"
     },
     "publishedDate": "14 August 2025"

@@ -1,4 +1,4 @@
-name: Deploy Aksharayana to GitHub Pages
+name: Deploy Chakrakshara to GitHub Pages
 
 on:
   push:

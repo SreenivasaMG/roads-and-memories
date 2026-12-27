@@ -8,6 +8,8 @@ import { CommentsList } from '../components/CommentsList.jsx';
 import { EmptyFolio } from '../components/EmptyFolio.jsx';
 import { UntranslatedNotice } from '../components/UntranslatedNotice.jsx';
 import { ExternalIcon } from '../components/EditorialIcons.jsx';
+import { resolvePublicAssetUrl } from '../utils/media.js';
+import { BookMetadata } from '../components/BookMetadata.jsx';
 
 export function BookDetailPage() {
   const { id } = useParams();
@@ -63,28 +65,30 @@ export function BookDetailPage() {
             <h1 className="flagship-info__title">{data.title}</h1>
             {data.excerpt && <p className="flagship-info__desc">{data.excerpt}</p>}
 
-            <dl className="biblio-grid">
-              <div className="biblio-item">
-                <dt>{ui.flagship.publishedLabel}</dt>
-                <dd>{data.publishedDate || book.year}</dd>
-              </div>
-              <div className="biblio-item">
-                <dt>{ui.flagship.pagesLabel}</dt>
-                <dd>{book.pages}</dd>
-              </div>
-            </dl>
+            <BookMetadata book={book} publishedDate={data.publishedDate} />
 
-            {book.purchaseUrl && (
+            {(book.samplePdf || book.purchaseUrl) && (
               <div className="flagship-actions">
-                <a
-                  href={book.purchaseUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-editorial"
-                >
-                  <span>{ui.flagship.buyAmazon}</span>
-                  <ExternalIcon />
-                </a>
+                {book.samplePdf && (
+                  <a
+                    href={resolvePublicAssetUrl(book.samplePdf)}
+                    download
+                    className="btn-editorial btn-editorial--outline"
+                  >
+                    <span>{ui.books.downloadSample}</span>
+                  </a>
+                )}
+                {book.purchaseUrl && (
+                  <a
+                    href={book.purchaseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-editorial"
+                  >
+                    <span>{ui.flagship.buyAmazon}</span>
+                    <ExternalIcon />
+                  </a>
+                )}
               </div>
             )}
 

@@ -1,4 +1,4 @@
-/* Aksharayana (ಅಕ್ಷರಯಾನ) — Sunlit Linen & Clocktower Dusk Design Tokens */
+/* Chakrakshara (ಚಕ್ರಾಕ್ಷರ) — Sunlit Linen & Clocktower Dusk Design Tokens */
 
 :root,
 :root[data-theme='light'] {
@@ -14,6 +14,8 @@
   --gold: #D89B3C;
   --text: #26241F;
   --muted: #5A564C;
+  --brand-tagline-color: #8E462B;
+  --font-size-scale: 1;
   --divider: #DFD2B8;
   --divider-strong: #C9B796;
   --on-primary: #FAF5EA;
@@ -64,6 +66,7 @@
   --gold: #F0B454;
   --text: #EFE8DA;
   --muted: #A6B0A4;
+  --brand-tagline-color: #E7A187;
   --divider: #2A3832;
   --divider-strong: #3B4E46;
   --on-primary: #121A17;
@@ -74,4 +77,16 @@
 
   --linen-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M2 0v24M10 0v24M18 0v24' stroke='%23EFE8DA' stroke-opacity='.025' stroke-width='.7'/%3E%3Cpath d='M6 0v24M14 0v24M22 0v24' stroke='%23EFE8DA' stroke-opacity='.016' stroke-width='.6'/%3E%3Cpath d='M0 3h24M0 15h24M0 23h24' stroke='%23EFE8DA' stroke-opacity='.022' stroke-width='.65'/%3E%3Cpath d='M0 7h24' stroke='%23EFE8DA' stroke-opacity='.028' stroke-width='.75'/%3E%3Cpath d='M0 11h24M0 19h24' stroke='%23EFE8DA' stroke-opacity='.015' stroke-width='.55'/%3E%3Crect x='9' y='6' width='2' height='2' fill='%23EFE8DA' fill-opacity='.012'/%3E%3Crect x='17' y='14' width='2' height='2' fill='%23EFE8DA' fill-opacity='.011'/%3E%3C/svg%3E");
   --scene-bg-hex: #121A17;
+}
+
+:root[data-font-size='sm'] {
+  --font-size-scale: 0.92;
+}
+
+:root[data-font-size='md'] {
+  --font-size-scale: 1;
+}
+
+:root[data-font-size='lg'] {
+  --font-size-scale: 1.12;
 }

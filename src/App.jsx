@@ -26,6 +26,9 @@ const AboutPage = lazy(() =>
 const ContactPage = lazy(() =>
   import('./pages/ContactPage.jsx').then((mod) => ({ default: mod.ContactPage }))
 );
+const GalleryPage = lazy(() =>
+  import('./pages/GalleryPage.jsx').then((mod) => ({ default: mod.GalleryPage }))
+);
 const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage.jsx').then((mod) => ({ default: mod.NotFoundPage }))
 );
@@ -121,6 +124,7 @@ function AppRoutes() {
               <Route path="/author" element={<Navigate to="/about" replace />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/contact.html" element={<Navigate to="/contact" replace />} />
+              <Route path="/gallery" element={<GalleryPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>

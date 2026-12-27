@@ -89,7 +89,7 @@ async function writeRoutePage(relDir, html) {
   await fs.writeFile(path.join(targetDir, 'index.html'), html, 'utf8');
 }
 
-function redirectHtml(targetPath, title = 'Redirecting — Aksharayana') {
+function redirectHtml(targetPath, title = 'Redirecting — Chakrakshara') {
   const abs = `${BASE_PATH}${String(targetPath).replace(/^\/+/, '')}`;
   return `<!doctype html>
 <html lang="en">
@@ -113,7 +113,7 @@ function detailRedirectHtml() {
   <head>
     <meta charset="UTF-8" />
     <meta name="robots" content="noindex, follow" />
-    <title>Redirecting — Aksharayana</title>
+    <title>Redirecting — Chakrakshara</title>
     <script>
       (function () {
         var base = ${JSON.stringify(BASE_PATH)};
@@ -139,7 +139,7 @@ function detailRedirectHtml() {
     </script>
   </head>
   <body>
-    <p>Redirecting to <a href="${escapeHtml(BASE_PATH)}stories">Aksharayana Stories</a>…</p>
+    <p>Redirecting to <a href="${escapeHtml(BASE_PATH)}stories">Chakrakshara Stories</a>…</p>
   </body>
 </html>
 `;
@@ -150,7 +150,7 @@ function spa404Html() {
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>ಅಕ್ಷರಯಾನ — Aksharayana</title>
+    <title>ಚಕ್ರಾಕ್ಷರ — Chakrakshara</title>
     <script>
       // GitHub Pages SPA fallback preserving clean paths under ${BASE_PATH}
       (function (l) {
@@ -205,7 +205,7 @@ async function main() {
   const routes = [
     {
       dir: 'road-to-london',
-      title: 'Road to London — ಅಕ್ಷರಯಾನ | Sreenivasa MG Panibhate',
+      title: 'Road to London — Chakrakshara | Sreenivasa MG Panibhate',
       description: 'Driving the Dream... Road to London: A Thrilling Travelogue! — 75 days, 19,354 km, 20 countries from Bengaluru to London.',
       canonical: `${SITE_ORIGIN}/road-to-london`,
       ogType: 'book',
@@ -215,7 +215,7 @@ async function main() {
     },
     {
       dir: 'stories',
-      title: 'ಕಥೆಗಳು — Stories | ಅಕ್ಷರಯಾನ',
+      title: 'ಕಥೆಗಳು — Stories | ಚಕ್ರಾಕ್ಷರ',
       description: 'Stories, travel writing, and reflections from journeys near and far by Sreenivasa MG Panibhate.',
       canonical: `${SITE_ORIGIN}/stories`,
       ogType: 'website',
@@ -224,7 +224,7 @@ async function main() {
     },
     {
       dir: 'books',
-      title: 'ಪುಸ್ತಕಗಳು — Books | ಅಕ್ಷರಯಾನ',
+      title: 'ಪುಸ್ತಕಗಳು — Books | ಚಕ್ರಾಕ್ಷರ',
       description: 'Published works by Sreenivasa MG Panibhate — PANIBHATE Publications.',
       canonical: `${SITE_ORIGIN}/stories?tab=books`,
       ogType: 'website',
@@ -234,7 +234,7 @@ async function main() {
     },
     {
       dir: 'books/road-to-london',
-      title: 'Driving the Dream... Road to London | ಅಕ್ಷರಯಾನ',
+      title: 'Driving the Dream... Road to London | ಚಕ್ರಾಕ್ಷರ',
       description: 'Driving the Dream... Road to London: A Thrilling Travelogue! — 75 days, 19,354 km, 20 countries.',
       canonical: `${SITE_ORIGIN}/road-to-london`,
       ogType: 'book',
@@ -244,8 +244,8 @@ async function main() {
     },
     {
       dir: 'watch-listen',
-      title: 'ನೋಡಿ ಮತ್ತು ಕೇಳಿ — Watch & Listen | ಅಕ್ಷರಯಾನ',
-      description: 'Recorded conversations and audiobook chapters from Aksharayana.',
+      title: 'ನೋಡಿ ಮತ್ತು ಕೇಳಿ — Watch & Listen | ಚಕ್ರಾಕ್ಷರ',
+      description: 'Recorded conversations and audiobook chapters from Chakrakshara.',
       canonical: `${SITE_ORIGIN}/stories?tab=watch-listen`,
       ogType: 'website',
       image: coverUrl,
@@ -253,8 +253,8 @@ async function main() {
     },
     {
       dir: 'interviews',
-      title: 'ಸಂದರ್ಶನಗಳು — Interviews | ಅಕ್ಷರಯಾನ',
-      description: 'Recorded conversations and interviews from Aksharayana.',
+      title: 'ಸಂದರ್ಶನಗಳು — Interviews | ಚಕ್ರಾಕ್ಷರ',
+      description: 'Recorded conversations and interviews from Chakrakshara.',
       canonical: `${SITE_ORIGIN}/interviews`,
       ogType: 'website',
       image: coverUrl,
@@ -262,7 +262,7 @@ async function main() {
     },
     {
       dir: 'audiobooks',
-      title: 'ಧ್ವನಿ ಪುಸ್ತಕಗಳು — Audiobooks | ಅಕ್ಷರಯಾನ',
+      title: 'ಧ್ವನಿ ಪುಸ್ತಕಗಳು — Audiobooks | ಚಕ್ರಾಕ್ಷರ',
       description: 'Audiobook chapters organized by book.',
       canonical: `${SITE_ORIGIN}/audiobooks`,
       ogType: 'website',
@@ -271,7 +271,7 @@ async function main() {
     },
     {
       dir: 'paper-publications',
-      title: 'ಪತ್ರಿಕೆ ಪ್ರಕಟಣೆಗಳು — Paper Publications | ಅಕ್ಷರಯಾನ',
+      title: 'ಪತ್ರಿಕೆ ಪ್ರಕಟಣೆಗಳು — Paper Publications | ಚಕ್ರಾಕ್ಷರ',
       description: 'Writing published in newspapers and magazines.',
       canonical: `${SITE_ORIGIN}/paper-publications`,
       ogType: 'website',
@@ -280,7 +280,7 @@ async function main() {
     },
     {
       dir: 'youtube-links',
-      title: 'ಯೂಟ್ಯೂಬ್ ಲಿಂಕ್‌ಗಳು — YouTube Links | ಅಕ್ಷರಯಾನ',
+      title: 'ಯೂಟ್ಯೂಬ್ ಲಿಂಕ್‌ಗಳು — YouTube Links | ಚಕ್ರಾಕ್ಷರ',
       description: 'Selected YouTube videos by Sreenivasa Gangadhara.',
       canonical: `${SITE_ORIGIN}/youtube-links`,
       ogType: 'website',
@@ -289,7 +289,7 @@ async function main() {
     },
     {
       dir: 'about',
-      title: 'ಪರಿಚಯ — About | ಅಕ್ಷರಯಾನ',
+      title: 'ಪರಿಚಯ — About | ಚಕ್ರಾಕ್ಷರ',
       description: 'About Sreenivasa MG Panibhate and PANIBHATE Publications.',
       canonical: `${SITE_ORIGIN}/about`,
       ogType: 'profile',
@@ -305,12 +305,21 @@ async function main() {
     },
     {
       dir: 'contact',
-      title: 'ಸಂಪರ್ಕ — Contact | ಅಕ್ಷರಯಾನ',
-      description: 'Publishing and reader correspondence for Aksharayana.',
+      title: 'ಸಂಪರ್ಕ — Contact | ಚಕ್ರಾಕ್ಷರ',
+      description: 'Publishing and reader correspondence for Chakrakshara.',
       canonical: `${SITE_ORIGIN}/contact`,
       ogType: 'website',
       image: coverUrl,
       lastmod: '2025-08-14',
+    },
+    {
+      dir: 'gallery',
+      title: 'ಗ್ಯಾಲರಿ — Gallery | ಚಕ್ರಾಕ್ಷರ',
+      description: 'Photographs from journeys and stories by Sreenivasa MG Panibhate.',
+      canonical: `${SITE_ORIGIN}/gallery`,
+      ogType: 'website',
+      image: coverUrl,
+      lastmod: stories[0]?.date || '2025-08-14',
     },
   ];
 
@@ -318,7 +327,7 @@ async function main() {
     const imgUrl = encodeAssetUrl(story.image);
     routes.push({
       dir: `stories/${story.id}`,
-      title: `${story.title} | ಅಕ್ಷರಯಾನ — Aksharayana`,
+      title: `${story.title} | ಚಕ್ರಾಕ್ಷರ — Chakrakshara`,
       description: story.excerpt || story.en?.excerpt || story.title,
       canonical: `${SITE_ORIGIN}/stories/${encodeURIComponent(story.id)}`,
       ogType: 'article',
@@ -346,10 +355,10 @@ async function main() {
   }
 
   // Legacy alias redirect for old story slug (trailing slash avoids static-server .html loops)
-  await writeRoutePage('stories/rain-memories', redirectHtml('stories/Story-007/', 'Redirecting — Aksharayana'));
-  await writeRoutePage('stories/Story-01', redirectHtml('stories/Story-007/', 'Redirecting — Aksharayana'));
-  await writeRoutePage('stories/Story-02', redirectHtml('stories/Story-001/', 'Redirecting — Aksharayana'));
-  await writeRoutePage('stories/Story-03', redirectHtml('stories/Story-002/', 'Redirecting — Aksharayana'));
+  await writeRoutePage('stories/rain-memories', redirectHtml('stories/Story-007/', 'Redirecting — Chakrakshara'));
+  await writeRoutePage('stories/Story-01', redirectHtml('stories/Story-007/', 'Redirecting — Chakrakshara'));
+  await writeRoutePage('stories/Story-02', redirectHtml('stories/Story-001/', 'Redirecting — Chakrakshara'));
+  await writeRoutePage('stories/Story-03', redirectHtml('stories/Story-002/', 'Redirecting — Chakrakshara'));
 
   // Legacy static HTML redirect files (trailing slashes ensure directory index.html resolves cleanly without loops)
   await fs.writeFile(path.join(DIST, 'stories.html'), redirectHtml('stories/'), 'utf8');

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useApp } from '../context/AppContext.jsx';
 import { SITE } from '../data/site.js';
@@ -8,17 +8,54 @@ import { ClocktowerIcon, MenuIcon, OpenBookMark } from './EditorialIcons.jsx';
 const NAV_ITEMS = [
   { to: '/', key: 'home', end: true },
   { to: '/about', key: 'author' },
-  { to: '/stories', key: 'stories' },
-  { to: '/stories?tab=books', key: 'books' },
-  { to: '/paper-publications', key: 'paperPublications' },
-  { to: '/interviews', key: 'interviews' },
-  { to: '/youtube-links', key: 'youtubeLinks' },
-  { to: '/audiobooks', key: 'audiobooks' },
+  {
+    key: 'literature',
+    items: [
+      { to: '/stories', key: 'stories', end: true },
+      { to: '/stories?tab=books', key: 'books', end: true },
+      { to: '/audiobooks', key: 'audiobooks', end: true },
+    ],
+  },
+  {
+    key: 'mediaPresence',
+    items: [
+      { to: '/interviews', key: 'interviews', end: true },
+      { to: '/paper-publications', key: 'paperPublications', end: true },
+      { to: '/youtube-links', key: 'youtubeLinks', end: true },
+    ],
+  },
+  { to: '/gallery', key: 'gallery', end: true },
+  { to: '/contact', key: 'contact', end: true },
 ];
 
+const FONT_SCALE_OPTIONS = [
+  { key: 'sm', label: 'A-' },
+  { key: 'md', label: 'A' },
+  { key: 'lg', label: 'A+' },
+];
+
+function FontSizeControls({ fontScale, setFontScale, ui, className }) {
+  return (
+    <div className={`font-scale-controls ${className}`} role="group" aria-label={ui.controls.fontSizeLabel}>
+      {FONT_SCALE_OPTIONS.map((option) => (
+        <button
+          key={option.key}
+          type="button"
+          className={`font-scale-btn ${fontScale === option.key ? 'is-active' : ''}`}
+          aria-pressed={fontScale === option.key}
+          onClick={() => setFontScale(option.key)}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function Layout({ children }) {
-  const { theme, toggleTheme, lang, toggleLang, scrollToTop, ui } = useApp();
+  const { theme, toggleTheme, lang, toggleLang, fontScale, setFontScale, scrollToTop, ui } = useApp();
   const [menuOpen, setMenuOpen] = useState(false);
+  const desktopNavRef = useRef(null);
   const { pathname, search, hash } = useLocation();
   const isDark = theme === 'dark';
   const activeTab = new URLSearchParams(search).get('tab');
@@ -45,8 +82,22 @@ export function Layout({ children }) {
 
   useEffect(() => {
     setMenuOpen(false);
+    desktopNavRef.current
+      ?.querySelectorAll('details[open]')
+      .forEach((details) => {
+        details.open = false;
+      });
+  }, [pathname, search]);
+
+  useEffect(() => {
     scrollToTop();
   }, [pathname, scrollToTop]);
+
+  const closeNavigation = (event) => {
+    setMenuOpen(false);
+    const details = event.currentTarget.closest('details');
+    if (details) details.open = false;
+  };
 
   const themeLabel = isDark ? ui.controls.themeToLight : ui.controls.themeToDark;
 
@@ -67,30 +118,70 @@ export function Layout({ children }) {
       </a>
       <header className="masthead">
         <div className="container masthead__inner">
-          <Link to="/" className="brand" aria-label="ಅಕ್ಷರಯಾನ — Aksharayana">
+          <Link to="/" className="brand" aria-label={`${SITE.name} — ${SITE.englishName}`}>
             <OpenBookMark className="brand__icon" />
             <span className="brand__text">
-              <span className="brand__kn" lang="kn">
-                ಅಕ್ಷರಯಾನ
-              </span>
-              <span className="brand__en">AKSHARAYANA</span>
+              <span className="brand__kn" lang="kn">{SITE.name}</span>
+              <span className="brand__tagline" lang="kn">{SITE.tagline}</span>
             </span>
           </Link>
 
-          <nav className="nav-desktop" aria-label="Primary navigation">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) => navLinkClass(item, isActive)}
-              >
-                {ui.nav[item.key]}
-              </NavLink>
-            ))}
+          <nav ref={desktopNavRef} className="nav-desktop" aria-label="Primary navigation">
+            {NAV_ITEMS.map((item) =>
+              item.items ? (
+                <details
+                  key={item.key}
+                  className={`nav-group ${
+                    item.items.some((child) =>
+                      isItemActive(child, pathname === child.to.split('?')[0])
+                    )
+                      ? 'is-active'
+                      : ''
+                  }`}
+                >
+                  <summary className="nav-link nav-group__trigger">
+                    <span>{ui.nav[item.key]}</span>
+                    <span className="nav-group__chevron" aria-hidden="true" />
+                  </summary>
+                  <div className="nav-group__menu">
+                    {item.items.map((child) => (
+                      <NavLink
+                        key={child.to}
+                        to={child.to}
+                        end={child.end}
+                        onClick={closeNavigation}
+                        className={({ isActive }) =>
+                          `nav-group__item ${
+                            isItemActive(child, isActive) ? 'is-active' : ''
+                          }`
+                        }
+                      >
+                        {ui.nav[child.key]}
+                      </NavLink>
+                    ))}
+                  </div>
+                </details>
+              ) : (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) => navLinkClass(item, isActive)}
+                >
+                  {ui.nav[item.key]}
+                </NavLink>
+              )
+            )}
           </nav>
 
           <div className="masthead__controls">
+            <FontSizeControls
+              fontScale={fontScale}
+              setFontScale={setFontScale}
+              ui={ui}
+              className="font-scale-controls--masthead"
+            />
+
             <button
               type="button"
               className="ctrl-pill"
@@ -125,18 +216,50 @@ export function Layout({ children }) {
 
         <div className={`nav-mobile-panel ${menuOpen ? 'is-open' : ''}`}>
           <div className="container">
+            <div className="nav-mobile-settings">
+              <span>{ui.controls.fontSizeLabel}</span>
+              <FontSizeControls
+                fontScale={fontScale}
+                setFontScale={setFontScale}
+                ui={ui}
+                className="font-scale-controls--mobile"
+              />
+            </div>
             <ul className="nav-mobile-list">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.to}>
-                  <NavLink
-                    to={item.to}
-                    end={item.end}
-                    className={({ isActive }) => mobileLinkClass(item, isActive)}
-                  >
-                    <span>{ui.nav[item.key]}</span>
-                  </NavLink>
-                </li>
-              ))}
+              {NAV_ITEMS.map((item) =>
+                item.items ? (
+                  <li key={item.key} className="nav-mobile-group">
+                    <span className="nav-mobile-heading">{ui.nav[item.key]}</span>
+                    <ul className="nav-mobile-sublist">
+                      {item.items.map((child) => (
+                        <li key={child.to}>
+                          <NavLink
+                            to={child.to}
+                            end={child.end}
+                            onClick={closeNavigation}
+                            className={({ isActive }) =>
+                              `${mobileLinkClass(child, isActive)} nav-mobile-link--nested`
+                            }
+                          >
+                            <span>{ui.nav[child.key]}</span>
+                          </NavLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ) : (
+                  <li key={item.to}>
+                    <NavLink
+                      to={item.to}
+                      end={item.end}
+                      onClick={closeNavigation}
+                      className={({ isActive }) => mobileLinkClass(item, isActive)}
+                    >
+                      <span>{ui.nav[item.key]}</span>
+                    </NavLink>
+                  </li>
+                )
+              )}
             </ul>
           </div>
         </div>

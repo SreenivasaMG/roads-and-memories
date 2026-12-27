@@ -1,4 +1,4 @@
-/* Aksharayana (ಅಕ್ಷರಯಾನ) — Base Literary Typography, Linen Weave & Squircle Controls */
+/* Chakrakshara (ಚಕ್ರಾಕ್ಷರ) — Base Literary Typography, Linen Weave & Squircle Controls */
 
 *,
 *::before,
@@ -7,6 +7,7 @@
 }
 
 html {
+  font-size: calc(16px * var(--font-size-scale, 1));
   background-color: var(--bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
@@ -35,7 +36,7 @@ body {
   background-repeat: repeat;
   color: var(--text);
   font-family: var(--font-kn-sans);
-  font-size: clamp(18px, 1.1vw, 19.5px);
+  font-size: calc(clamp(18px, 1.1vw, 19.5px) * var(--font-size-scale, 1));
   line-height: 1.9;
   letter-spacing: 0;
   transition: background-color var(--duration-theme) var(--ease-editorial),
@@ -46,7 +47,7 @@ body {
 /* Language-specific optical font stacks */
 html[lang='kn'] body {
   font-family: var(--font-kn-sans);
-  font-size: clamp(18px, 1.1vw, 19.5px);
+  font-size: calc(clamp(18px, 1.1vw, 19.5px) * var(--font-size-scale, 1));
   line-height: 1.9;
   letter-spacing: 0;
 }
@@ -64,7 +65,7 @@ html[lang='kn'] blockquote,
 
 html[lang='en'] body {
   font-family: var(--font-en-sans);
-  font-size: clamp(17px, 1.1vw, 19px);
+  font-size: calc(clamp(17px, 1.1vw, 19px) * var(--font-size-scale, 1));
   line-height: 1.78;
 }
 
@@ -131,13 +132,13 @@ html[lang='en'] .meta-label {
 /* Fine printed book reading prose */
 .reading-prose {
   max-width: var(--reading-max);
-  font-size: clamp(18px, 1.15vw, 20px);
+  font-size: calc(clamp(18px, 1.15vw, 20px) * var(--font-size-scale, 1));
   line-height: 1.9;
   letter-spacing: 0;
 }
 
 html[lang='en'] .reading-prose {
-  font-size: clamp(17.5px, 1.15vw, 19.5px);
+  font-size: calc(clamp(17.5px, 1.15vw, 19.5px) * var(--font-size-scale, 1));
   line-height: 1.72;
 }
 

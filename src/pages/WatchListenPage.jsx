@@ -155,46 +155,59 @@ export function WatchListenContent({ initialTab = 'all' }) {
           {audioGroups.length === 0 ? (
             <EmptyFolio title={ui.audiobooks.emptyTitle} body={ui.audiobooks.emptyBody} />
           ) : (
-            audioGroups.map((group) => (
-              <div className="audio-book-group" key={group.bookKey}>
-                <h3 className="audio-book-group__title" lang={group.isFallbackBook ? 'kn' : undefined}>
-                  {group.displayBook}
-                </h3>
-                <UntranslatedNotice show={group.isFallbackBook} />
+            audioGroups.map((group) => {
+              const purchaseUrl = group.chapters.find((chapter) => chapter.purchaseUrl)?.purchaseUrl;
+              return (
+                <div className="audio-book-group" key={group.bookKey}>
+                  <h3 className="audio-book-group__title" lang={group.isFallbackBook ? 'kn' : undefined}>
+                    {group.displayBook}
+                  </h3>
+                  <UntranslatedNotice show={group.isFallbackBook} />
 
-                <div>
-                  {group.chapters.map((chapter) => {
-                    const titleRes = localizeField(chapter, 'title', lang);
-                    const audioSrc = resolvePublicAssetUrl(chapter.audioUrl);
-                    return (
-                      <div className="audio-chapter-row" key={chapter.id}>
-                        <span className="audio-chapter-row__num">
-                          {String(chapter.number).padStart(2, '0')}
-                        </span>
-                        <div>
-                          <div className="meta-label">
-                            {ui.audiobooks.chapterPrefix} {chapter.number}
-                          </div>
-                          <div lang={titleRes.isFallback ? 'kn' : undefined}>{titleRes.value}</div>
-                        </div>
-                        {chapter.duration && (
-                          <span className="story-row__meta audio-chapter-row__duration">
-                            {chapter.duration}
+                  {purchaseUrl && (
+                    <p className="audio-book-group__purchase">
+                      <span>{ui.audiobooks.purchasePrompt}</span>
+                      <a href={purchaseUrl} target="_blank" rel="noopener noreferrer" className="link-editorial">
+                        <span>{ui.audiobooks.purchaseLink}</span>
+                        <ExternalIcon />
+                      </a>
+                    </p>
+                  )}
+
+                  <div>
+                    {group.chapters.map((chapter) => {
+                      const titleRes = localizeField(chapter, 'title', lang);
+                      const audioSrc = resolvePublicAssetUrl(chapter.audioUrl);
+                      return (
+                        <div className="audio-chapter-row" key={chapter.id}>
+                          <span className="audio-chapter-row__num">
+                            {String(chapter.number).padStart(2, '0')}
                           </span>
-                        )}
-                        {audioSrc ? (
-                          <audio controls preload="metadata" src={audioSrc}>
-                            Your browser does not support audio playback.
-                          </audio>
-                        ) : (
-                          <span className="story-row__meta">{ui.audiobooks.audioUnavailable}</span>
-                        )}
-                      </div>
-                    );
-                  })}
+                          <div>
+                            <div className="meta-label">
+                              {ui.audiobooks.chapterPrefix} {chapter.number}
+                            </div>
+                            <div lang={titleRes.isFallback ? 'kn' : undefined}>{titleRes.value}</div>
+                          </div>
+                          {chapter.duration && (
+                            <span className="story-row__meta audio-chapter-row__duration">
+                              {chapter.duration}
+                            </span>
+                          )}
+                          {audioSrc ? (
+                            <audio controls preload="metadata" src={audioSrc}>
+                              Your browser does not support audio playback.
+                            </audio>
+                          ) : (
+                            <span className="story-row__meta">{ui.audiobooks.audioUnavailable}</span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            ))
+              );
+            })
           )}
         </section>
       )}

@@ -4,6 +4,8 @@ import { getUi } from '../utils/i18n.js';
 
 const THEME_STORAGE_KEY = 'aksharayana-theme';
 const LANG_STORAGE_KEY = 'aksharayana-lang';
+const FONT_SIZE_STORAGE_KEY = 'aksharayana-reader-size';
+const FONT_SCALES = new Set(['sm', 'md', 'lg']);
 
 const AppContext = createContext(null);
 
@@ -23,9 +25,19 @@ function readInitialLang() {
   }
 }
 
+function readInitialFontScale() {
+  try {
+    const scale = localStorage.getItem(FONT_SIZE_STORAGE_KEY);
+    return FONT_SCALES.has(scale) ? scale : 'md';
+  } catch {
+    return 'md';
+  }
+}
+
 export function AppProvider({ children }) {
   const [theme, setTheme] = useState(readInitialTheme);
   const [lang, setLang] = useState(readInitialLang);
+  const [fontScale, setFontScale] = useState(readInitialFontScale);
   const lenisRef = useRef(null);
 
   useEffect(() => {
@@ -50,6 +62,15 @@ export function AppProvider({ children }) {
       // Ignore storage errors
     }
   }, [lang]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-font-size', fontScale);
+    try {
+      localStorage.setItem(FONT_SIZE_STORAGE_KEY, fontScale);
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, [fontScale]);
 
   // Global Lenis liquid smooth scroll (disabled cleanly under prefers-reduced-motion)
   useEffect(() => {
@@ -129,11 +150,13 @@ export function AppProvider({ children }) {
       lang,
       setLang,
       toggleLang: () => setLang((prev) => (prev === 'kn' ? 'en' : 'kn')),
+      fontScale,
+      setFontScale,
       pauseScroll,
       scrollToTop,
       ui: getUi(lang),
     }),
-    [theme, lang, pauseScroll, scrollToTop]
+    [theme, lang, fontScale, pauseScroll, scrollToTop]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

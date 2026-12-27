@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext.jsx';
 import { ROAD_TO_LONDON, SITE, SITE_IDENTITY } from '../data/site.js';
+import { books, ROAD_TO_LONDON_KANNADA_BOOK_ID } from '../data/books.js';
 import { stories } from '../data/stories/index.js';
 import { interviews } from '../data/interviews.js';
 import { audiobooks } from '../data/audiobooks.js';
@@ -17,6 +18,7 @@ import { RevealBlock } from '../components/RevealBlock.jsx';
 import { RouteBanner } from '../components/RouteBanner.jsx';
 import { ArrowRightIcon, ExternalIcon } from '../components/EditorialIcons.jsx';
 import { RoadToLondonParallax } from '../components/RoadToLondonParallax.jsx';
+import { BooksContent } from './BooksPage.jsx';
 
 const LazyOverlandHeroScene = lazy(() =>
   import('../components/three/OverlandHeroScene.jsx').then((mod) => ({
@@ -130,6 +132,15 @@ export function HomePage() {
   const arrivalCaptionOpacity = clamp01((stageProgress - 0.89) / 0.06);
 
   const heroCopy = localizeItem(SITE.hero, ['title', 'description'], lang).data;
+  const manifestoCopy = localizeItem(SITE.manifesto, [
+    'title',
+    'firstParagraph',
+    'secondParagraph',
+    'thirdParagraph',
+    'closing',
+    'signature',
+  ], lang).data;
+  const siteTagline = localizeItem(SITE, ['tagline'], lang).data.tagline;
   const heroLines = String(heroCopy.title || '').split('\n').filter(Boolean);
   const authorLoc = localizeItem(SITE.author, ['name', 'subtitle', 'intro'], lang).data;
 
@@ -141,6 +152,7 @@ export function HomePage() {
   const latestInterview = interviews[0] || null;
   const interviewThumb = latestInterview ? getInterviewThumbnail(latestInterview) : null;
   const audioGroups = groupAudiobooksByBook(audiobooks, lang);
+  const homeFeaturedBook = books.find((book) => book.id === ROAD_TO_LONDON_KANNADA_BOOK_ID);
 
   return (
     <>
@@ -152,7 +164,7 @@ export function HomePage() {
               <div className="hero__eyebrow-row">
                 <span className="hero__rule-mark" aria-hidden="true" />
                 <span className="en-eyebrow en-eyebrow--accent">
-                  AKSHARAYANA · BENGALURU — LONDON
+                  CHAKRAKSHARA · BENGALURU — LONDON
                 </span>
               </div>
               <h1 className="hero__title hero-stage__title">
@@ -170,7 +182,7 @@ export function HomePage() {
               </h1>
               <p className="hero__lead hero-stage__lead">{heroCopy.description}</p>
               <div className="hero__actions">
-                <Link to="/road-to-london" className="btn-editorial">
+                <Link to="/stories?tab=books" className="btn-editorial">
                   <span>{ui.hero.ctaPrimary}</span>
                   <ArrowRightIcon />
                 </Link>
@@ -213,7 +225,7 @@ export function HomePage() {
                 <div className="hero__eyebrow-row" style={{ justifyContent: 'center' }}>
                   <span className="hero__rule-mark" aria-hidden="true" />
                   <span className="en-eyebrow en-eyebrow--accent">
-                    AKSHARAYANA · BENGALURU — LONDON
+                    CHAKRAKSHARA · BENGALURU — LONDON
                   </span>
                   <span className="hero__rule-mark" aria-hidden="true" />
                 </div>
@@ -236,7 +248,7 @@ export function HomePage() {
 
                 <div className="hero__actions hero-stage__actions">
                   <Link
-                    to="/road-to-london"
+                    to="/stories?tab=books"
                     className="btn-editorial"
                     tabIndex={heroInteractive ? undefined : -1}
                   >
@@ -288,7 +300,33 @@ export function HomePage() {
         </section>
       )}
 
-      {/* 2. Clean Standalone Road to London Section (directly BELOW the Hero stage — zero overlap!) */}
+      <section className="section--compact" aria-labelledby="brand-intro-title">
+        <div className="container--narrow">
+          <RevealBlock className="brand-intro">
+            <h2 id="brand-intro-title" className="section-title">
+              {manifestoCopy.title}
+            </h2>
+            <p className="section-subtitle">{siteTagline}</p>
+            <div className="reading-prose">
+              <p>
+                {manifestoCopy.firstParagraph}
+                {' '}
+                <strong>{manifestoCopy.title}</strong>.
+              </p>
+              <p>{manifestoCopy.secondParagraph}</p>
+              <p>{manifestoCopy.thirdParagraph}</p>
+              <p>
+                <strong>{manifestoCopy.closing}</strong>
+              </p>
+              <p>
+                <em>{manifestoCopy.signature}</em>
+              </p>
+            </div>
+          </RevealBlock>
+        </div>
+      </section>
+
+      {/* 3. Clean Standalone Road to London Section (directly BELOW the Hero stage — zero overlap!) */}
       <section className="section flagship-standalone" id="flagship">
         <div className="container">
           <RevealBlock className="section-header section-header--split">
@@ -360,7 +398,7 @@ export function HomePage() {
                   <span>{ui.flagship.buyAmazon}</span>
                   <ExternalIcon />
                 </a>
-                <Link to="/road-to-london" className="btn-editorial btn-editorial--outline">
+                <Link to="/stories?tab=books" className="btn-editorial btn-editorial--outline">
                   <span>{ui.flagship.exploreMonograph}</span>
                   <ArrowRightIcon />
                 </Link>
@@ -376,11 +414,31 @@ export function HomePage() {
         </div>
       </section>
 
+      {homeFeaturedBook && (
+        <section className="section--compact" aria-labelledby="home-featured-book-title">
+          <div className="container">
+            <RevealBlock className="section-header section-header--split">
+              <div>
+                <span className="en-eyebrow en-eyebrow--accent">{ui.books.eyebrow}</span>
+                <h2 id="home-featured-book-title" className="section-title">
+                  {ui.books.title}
+                </h2>
+                <p className="section-subtitle">{ui.books.subtitle}</p>
+              </div>
+              <Link to="/stories?tab=books" className="link-editorial">
+                {ui.homeIndex.viewAll}
+              </Link>
+            </RevealBlock>
+            <BooksContent bookList={[homeFeaturedBook]} />
+          </div>
+        </section>
+      )}
+
       <div className="container">
         <EditorialDivider />
       </div>
 
-      {/* 3. Capped Max-4 Asymmetric Latest Stories Feed (100% Pure 2D HTML/CSS) */}
+      {/* 4. Capped Max-4 Asymmetric Latest Stories Feed (100% Pure 2D HTML/CSS) */}
       <section className="section--compact">
         <div className="container">
           <RevealBlock className="section-header section-header--split">
@@ -464,7 +522,7 @@ export function HomePage() {
         <EditorialDivider />
       </div>
 
-      {/* 4. Author Intro & Optional Watch/Listen Teaser (Teaser hidden cleanly while interviews & audiobooks are empty) */}
+      {/* 5. Author Intro & Optional Watch/Listen Teaser (Teaser hidden cleanly while interviews & audiobooks are empty) */}
       <section className="section--compact">
         <div className={`container ${hasMedia ? 'home-editorial-split' : ''}`}>
           <RevealBlock className="author-intro-panel">

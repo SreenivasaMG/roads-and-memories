@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "ಅಕ್ಷರಯಾನ — Aksharayana | The Living Travelogue by Sreenivasa MG Panibhate",
+  "description": "ಚಕ್ರಾಕ್ಷರ — Chakrakshara | A journey of wheels, expressed through letters by Sreenivasa MG Panibhate",
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/generate-static-routes.mjs",

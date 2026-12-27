@@ -1,4 +1,4 @@
-/* Aksharayana (ಅಕ್ಷರಯಾನ) — Editorial Journal Layout & Components */
+/* Chakrakshara (ಚಕ್ರಾಕ್ಷರ) — Editorial Journal Layout & Components */
 
 .page-shell {
   min-height: 100vh;
@@ -133,13 +133,13 @@
   letter-spacing: 0;
 }
 
-.brand__en {
-  font-family: var(--font-en-sans);
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--muted);
-  line-height: 1.1;
+.brand__tagline {
+  max-width: 18rem;
+  font-family: var(--font-kn-sans);
+  font-size: 0.58rem;
+  color: var(--brand-tagline-color);
+  line-height: 1.25;
+  letter-spacing: 0;
 }
 
 .nav-desktop {
@@ -181,11 +181,106 @@
   transform: scaleX(1);
 }
 
+.nav-group {
+  position: relative;
+}
+
+.nav-group__trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.nav-group__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.nav-group__chevron {
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+.nav-group[open] .nav-group__chevron {
+  transform: translateY(1px) rotate(225deg);
+}
+
+.nav-group.is-active .nav-group__trigger,
+.nav-group__trigger:hover {
+  color: var(--primary);
+}
+
+.nav-group.is-active .nav-group__trigger::after,
+.nav-group__trigger:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-group__menu {
+  position: absolute;
+  z-index: 120;
+  top: calc(100% + 0.65rem);
+  left: -0.65rem;
+  min-width: 13rem;
+  display: grid;
+  padding: 0.4rem;
+  border: 1px solid var(--divider-strong);
+  background-color: var(--bg);
+  box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 12%);
+}
+
+.nav-group__item {
+  display: block;
+  padding: 0.65rem 0.75rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.35;
+  transition: color var(--duration-fast) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial);
+}
+
+.nav-group__item:hover,
+.nav-group__item.is-active {
+  color: var(--primary);
+  background-color: var(--surface);
+}
+
 .masthead__controls {
   display: flex;
   align-items: center;
   gap: 0.55rem;
   flex-shrink: 0;
+}
+
+.font-scale-controls--masthead .font-scale-btn {
+  min-width: 30px;
+  padding: 0.3rem 0.4rem;
+  font-size: 0.78rem;
+}
+
+.nav-mobile-settings {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--divider);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 1180px) {
+  .masthead__controls .font-scale-controls--masthead {
+    display: none;
+  }
+
+  .nav-mobile-settings {
+    display: flex;
+  }
 }
 
 .ctrl-pill {
@@ -261,6 +356,32 @@
 
 .nav-mobile-link.is-active {
   color: var(--accent);
+}
+
+.nav-mobile-group {
+  padding-top: 0.45rem;
+  border-bottom: 1px solid var(--divider);
+}
+
+.nav-mobile-heading {
+  display: block;
+  padding: 0.45rem 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav-mobile-sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0.4rem 0.65rem;
+}
+
+.nav-mobile-link--nested {
+  padding-block: 0.6rem;
+  border-bottom: 0;
+  font-size: 0.95rem;
 }
 
 /* ===========================
@@ -601,6 +722,10 @@ html[lang='en'] .hero__lead {
   margin-top: 0.35rem;
 }
 
+.stats-ledger--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .stats-ledger__cell {
   padding: 1.15rem 1rem 1.15rem 0;
   display: flex;
@@ -933,6 +1058,70 @@ html[lang='en'] .hero__lead {
   background-color: var(--surface);
 }
 
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin-top: 2rem;
+}
+
+.gallery-item {
+  min-width: 0;
+  margin: 0;
+}
+
+.gallery-item__image-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--divider);
+  border-radius: 2px;
+  background-color: var(--surface);
+  cursor: zoom-in;
+}
+
+.gallery-item__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+.gallery-item__image-button:hover .gallery-item__image {
+  transform: scale(1.025);
+}
+
+.gallery-item__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.7rem 0.15rem 0;
+}
+
+.gallery-item__title {
+  color: var(--primary);
+  font-size: 0.98rem;
+}
+
+.gallery-item__source {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .audio-book-group {
   margin-bottom: 3rem;
 }
@@ -944,6 +1133,14 @@ html[lang='en'] .hero__lead {
   font-size: 1.45rem;
   font-weight: 500;
   color: var(--primary);
+}
+
+.audio-book-group__purchase {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  margin: 0 0 1rem;
 }
 
 .audio-chapter-row {
@@ -1146,15 +1343,20 @@ html[lang='en'] .hero__lead {
     line-height: 1.35;
   }
 
-  .brand__en {
-    font-size: 0.68rem;
-    line-height: 1.1;
-    letter-spacing: 0.16em;
+  .brand__tagline {
+    max-width: 7rem;
+    font-size: 0.53rem;
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .masthead__controls {
+    gap: 0.4rem;
   }
 
   .ctrl-pill {
     height: 36px;
-    padding-inline: 0.62rem;
+    padding-inline: 0.5rem;
     font-size: 0.78rem;
   }
 
@@ -1216,6 +1418,40 @@ html[lang='en'] .hero__lead {
 
   .audio-chapter-row audio {
     grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 360px) {
+  .container,
+  .container--narrow {
+    width: min(100% - 1rem, var(--container-max));
+  }
+
+  .masthead__inner {
+    gap: 0.3rem;
+  }
+
+  .brand__kn {
+    font-size: 1rem;
+  }
+
+  .brand__tagline {
+    max-width: 5rem;
+    font-size: 0.48rem;
+  }
+
+  .masthead__controls {
+    gap: 0.25rem;
+  }
+
+  .ctrl-pill {
+    padding-inline: 0.35rem;
+  }
+
+  .theme-icon-btn,
+  .nav-toggle {
+    width: 32px;
+    height: 32px;
   }
 }
 

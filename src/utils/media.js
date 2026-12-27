@@ -1,5 +1,5 @@
 /**
- * Media & collection utilities for Aksharayana.
+ * Media & collection utilities for Chakrakshara.
  * - Strictly parses valid YouTube links to auto-derive thumbnail URLs.
  * - Groups audiobook chapters by `book` and sorts numerically by `number`.
  */

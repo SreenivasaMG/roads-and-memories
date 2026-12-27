@@ -37,25 +37,25 @@ export function RouteMetaManager() {
 
   useEffect(() => {
     const cleanPath = pathname.replace(/\/+$/, '') || '/';
-    let title = 'ಅಕ್ಷರಯಾನ — Aksharayana | Sreenivasa MG Panibhate';
+    let title = 'ಚಕ್ರಾಕ್ಷರ — Chakrakshara | Sreenivasa MG Panibhate';
     let desc =
-      'ಅಕ್ಷರಯಾನ — Aksharayana by Sreenivasa MG Panibhate. Home of Driving the Dream... Road to London: A Thrilling Travelogue!';
+      'Chakrakshara by Sreenivasa MG Panibhate — a journey of wheels, expressed through letters.';
     let canonicalPath = cleanPath === '/' ? '/' : cleanPath;
 
     if (cleanPath === '/road-to-london') {
-      title = 'Road to London — ಅಕ್ಷರಯಾನ | Sreenivasa MG Panibhate';
+      title = 'Road to London — Chakrakshara | Sreenivasa MG Panibhate';
       desc =
         'Driving the Dream... Road to London: A Thrilling Travelogue! — 75 days, 19,354 km, 20 countries from Bengaluru to London.';
     } else if (cleanPath === '/stories') {
       const tab = new URLSearchParams(search).get('tab');
       if (tab === 'books') {
-        title = 'ಪುಸ್ತಕಗಳು — Books | ಅಕ್ಷರಯಾನ';
+        title = 'ಪುಸ್ತಕಗಳು — Books | ಚಕ್ರಾಕ್ಷರ';
         desc = 'Published works by Sreenivasa MG Panibhate — PANIBHATE Publications.';
       } else if (tab === 'watch-listen') {
-        title = 'ನೋಡಿ ಮತ್ತು ಕೇಳಿ — Watch & Listen | ಅಕ್ಷರಯಾನ';
-        desc = 'Recorded interviews and audiobook chapters from Aksharayana.';
+        title = 'ನೋಡಿ ಮತ್ತು ಕೇಳಿ — Watch & Listen | ಚಕ್ರಾಕ್ಷರ';
+        desc = 'Recorded interviews and audiobook chapters from Chakrakshara.';
       } else {
-        title = 'ಕಥೆಗಳು — Stories | ಅಕ್ಷರಯಾನ';
+        title = 'ಕಥೆಗಳು — Stories | ಚಕ್ರಾಕ್ಷರ';
         desc = 'Travel writing, spiritual journeys, and life reflections in Kannada and English.';
       }
     } else if (cleanPath.startsWith('/stories/')) {
@@ -63,7 +63,7 @@ export function RouteMetaManager() {
       const story = resolveStoryById(stories, rawId);
       if (story) {
         const loc = localizeItem(story, ['title', 'excerpt'], lang).data;
-        title = `${loc.title} | ಅಕ್ಷರಯಾನ — Aksharayana`;
+        title = `${loc.title} | ಚಕ್ರಾಕ್ಷರ — Chakrakshara`;
         desc = loc.excerpt || desc;
         canonicalPath = `/stories/${story.id}`;
       }
@@ -72,27 +72,30 @@ export function RouteMetaManager() {
       const book = books.find((b) => b.id === rawId);
       if (book) {
         const loc = localizeItem(book, ['title', 'excerpt'], lang).data;
-        title = `${loc.title} | ಅಕ್ಷರಯಾನ`;
+        title = `${loc.title} | ಚಕ್ರಾಕ್ಷರ`;
         desc = loc.excerpt || desc;
       }
     } else if (cleanPath === '/about') {
-      title = 'ಪರಿಚಯ — About | ಅಕ್ಷರಯಾನ';
+      title = 'ಪರಿಚಯ — About | ಚಕ್ರಾಕ್ಷರ';
       desc = 'About Sreenivasa MG Panibhate and PANIBHATE Publications.';
     } else if (cleanPath === '/interviews') {
-      title = 'ಸಂದರ್ಶನಗಳು — Interviews | ಅಕ್ಷರಯಾನ';
-      desc = 'Recorded conversations and interviews from Aksharayana.';
+      title = 'ಸಂದರ್ಶನಗಳು — Interviews | ಚಕ್ರಾಕ್ಷರ';
+      desc = 'Recorded conversations and interviews from Chakrakshara.';
     } else if (cleanPath === '/audiobooks') {
-      title = 'ಧ್ವನಿ ಪುಸ್ತಕಗಳು — Audiobooks | ಅಕ್ಷರಯಾನ';
+      title = 'ಧ್ವನಿ ಪುಸ್ತಕಗಳು — Audiobooks | ಚಕ್ರಾಕ್ಷರ';
       desc = 'Audiobook chapters organized by book.';
     } else if (cleanPath === '/paper-publications') {
-      title = 'ಪತ್ರಿಕೆ ಪ್ರಕಟಣೆಗಳು — Paper Publications | ಅಕ್ಷರಯಾನ';
+      title = 'ಪತ್ರಿಕೆ ಪ್ರಕಟಣೆಗಳು — Paper Publications | ಚಕ್ರಾಕ್ಷರ';
       desc = 'Writing published in newspapers and magazines.';
     } else if (cleanPath === '/youtube-links') {
-      title = 'ಯೂಟ್ಯೂಬ್ ಲಿಂಕ್‌ಗಳು — YouTube Links | ಅಕ್ಷರಯಾನ';
+      title = 'ಯೂಟ್ಯೂಬ್ ಲಿಂಕ್‌ಗಳು — YouTube Links | ಚಕ್ರಾಕ್ಷರ';
       desc = 'Selected YouTube videos by Sreenivasa Gangadhara.';
     } else if (cleanPath === '/contact') {
-      title = 'ಸಂಪರ್ಕ — Contact | ಅಕ್ಷರಯಾನ';
-      desc = 'Publishing and reader correspondence for Aksharayana.';
+      title = 'ಸಂಪರ್ಕ — Contact | ಚಕ್ರಾಕ್ಷರ';
+      desc = 'Publishing and reader correspondence for Chakrakshara.';
+    } else if (cleanPath === '/gallery') {
+      title = 'ಗ್ಯಾಲರಿ — Gallery | ಚಕ್ರಾಕ್ಷರ';
+      desc = 'Photographs from journeys and stories by Sreenivasa MG Panibhate.';
     }
 
     document.title = title;

@@ -18,21 +18,11 @@ import { EmptyFolio } from '../components/EmptyFolio.jsx';
 import { UntranslatedNotice } from '../components/UntranslatedNotice.jsx';
 import { ImageLightbox } from '../components/ImageLightbox.jsx';
 
-const FONT_SIZE_KEY = 'aksharayana-reader-size';
 const FONT_SCALES = {
   sm: { label: 'A-', knSize: '17.5px', enSize: '16px' },
   md: { label: 'A', knSize: '19px', enSize: '17.5px' },
   lg: { label: 'A+', knSize: '21.5px', enSize: '19.5px' },
 };
-
-function readInitialFontScale() {
-  try {
-    const val = localStorage.getItem(FONT_SIZE_KEY);
-    return val && FONT_SCALES[val] ? val : 'md';
-  } catch {
-    return 'md';
-  }
-}
 
 function InlineRichText({ text }) {
   const tokens = splitInlineBold(text);
@@ -52,22 +42,13 @@ function InlineRichText({ text }) {
  */
 export function StoryDetailPage() {
   const { id } = useParams();
-  const { lang, ui } = useApp();
+  const { lang, ui, fontScale, setFontScale } = useApp();
   const articleRef = useRef(null);
-  const [fontScale, setFontScale] = useState(readInitialFontScale);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [tocOpen, setTocOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const story = useMemo(() => resolveStoryById(stories, id), [id]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(FONT_SIZE_KEY, fontScale);
-    } catch {
-      // Ignore storage restrictions
-    }
-  }, [fontScale]);
 
   useEffect(() => {
     setLightboxIndex(null);

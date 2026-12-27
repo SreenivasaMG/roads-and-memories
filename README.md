@@ -1,8 +1,8 @@
-# Aksharayana | ಅಕ್ಷರಯಾನ
+# Chakrakshara | ಚಕ್ರಾಕ್ಷರ
 
 A bilingual Kannada and English literary website for Sreenivasa MG Panibhate, featuring travelogues, stories, books, photographs and author information.
 
-**Official project:** [Aksharayana](https://xxyyzz.github.ioauthor-blog//)
+**Official project:** [Chakrakshara](https://xxyyzz.github.ioauthor-blog//)
 
 ## 1. Run locally
 
@@ -28,7 +28,7 @@ Open the URL printed by Vite, including its configured base path (normally `http
 
 ## 2. Host on your own GitHub account
 
-You can use any GitHub username and any repository name. Changing the repository name changes the website URL, not the Aksharayana brand displayed on the website.
+You can use any GitHub username and any repository name. Changing the repository name changes the website URL, not the Chakrakshara brand displayed on the website.
 
 For example, a user named `john123` with a repository named `my-blog` will get:
 
@@ -67,7 +67,7 @@ Run `npm ci` and `npm run build` to confirm the configuration. Commit and push t
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, set **Source** to **GitHub Actions**, not **Deploy from a branch**. A branch-based deployment of the uncompiled React source can show a blank page.
 4. Go to **Actions**. Enable workflows if GitHub asks you to do so, especially on a fork.
-5. Select **Deploy Aksharayana to GitHub Pages**, then **Run workflow** on `main`. The existing workflow builds the site and publishes `dist/`.
+5. Select **Deploy Chakrakshara to GitHub Pages**, then **Run workflow** on `main`. The existing workflow builds the site and publishes `dist/`.
 6. Wait for the build and deploy jobs to succeed. Use the published URL shown by GitHub Pages.
 
 Future pushes to `main` initiate a new deployment automatically. You do not need to upload `dist/` manually.
@@ -102,7 +102,7 @@ To add a story, copy `src/data/stories/_story_template.js`, give it a unique fil
 
 ## 5. Credits and permissions
 
-Aksharayana (ಅಕ್ಷರಯಾನ) — Sreenivasa MG Panibhate / PANIBHATE Publications.
+Chakrakshara (ಚಕ್ರಾಕ್ಷರ) — Sreenivasa MG Panibhate / PANIBHATE Publications.
 
 Built with React, Vite, React Router, Three.js and Lenis. No database or backend server is required for the current static website.
 
