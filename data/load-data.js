@@ -21,7 +21,8 @@
       interviews: ['interviews'],
       audiobooks: ['audiobooks'],
       'paper-publications': ['paperPublications'],
-      'youtube-links': ['youtubeLinks']
+      'youtube-links': ['youtubeLinks'],
+      'photo-gallery': ['stories', 'books', 'interviews', 'paperPublications']
     };
     if (pageCollections[page]) return pageCollections[page];
 

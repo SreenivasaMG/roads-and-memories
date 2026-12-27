@@ -1,17 +1,19 @@
 window.AUDIOBOOKS = window.AUDIOBOOKS || [];
 window.AUDIOBOOKS.push({
     "id": "travelogue-03",
-    "book": "ಪಯಣದ ನೆನಪುಗಳು",
+    "book": "ಬೆಂಗಳೂರಿನಿಂದ ಲಂಡನ್‌ಗೆ - ಆಡಿಯೋ ಮಾದರಿಗಳು",
     "number": 3,
-    "title": "ಹೊಸ ದಾರಿಗಳು",
-    "duration": "",
-    "url": "",
-    "excerpt": "ಹೊಸ ಊರುಗಳು ಮತ್ತು ಹೊಸ ಅನುಭವಗಳು.",
+    "title": "ದಿನ ೦೧: ಬೆಂಗಳೂರಿನಿಂದ ಹೈದರಾಬಾದ್",
+    "duration": "6:48 min",
+    "reader": "ಗೌರಾಂಬ ಎಸ್ ಎಂ",
+    "url": "assets/audio/Day-01-BengalureToLondon.mp3",
+    "purchaseUrl": "https://mylang.in/products/vvs7snxi7pzgpkufpovq",
+    "excerpt": "ಮೊದಲನೆಯ ದಿನದ ಪ್ರಯಾಣ, ಬೆಂಗಳೂರಿನಿಂದ ಹೈದರಾಬಾದ್.",
     "body": [],
-    "comments": [],
     "en": {
-      "book": "Memories of a Journey",
-      "title": "New Roads",
-      "excerpt": "New places and new experiences."
+      "reader": "Gowramba S M",
+      "book": "Road to London - Sample Audios",
+      "title": "Day 01: From Bangalore to Hyderabad",
+      "excerpt": "first day of the journey, from Bangalore to Hyderabad."
     }
   });

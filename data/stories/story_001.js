@@ -5,7 +5,7 @@ window.STORIES.push({
     "category": "ಜೀವನ",
     "date": "2025-09-05",
     "minutes": 16,
-    "image": "assets/images/stories/SarthakavagadaKashiYatre/Varanasi_Ghat.jpg",
+    "image": "assets/images/stories/Varanasi_Ghat.jpg",
     "excerpt": "ವೃದ್ಧೆಯಾದ ಸುಬ್ಬುಲಕ್ಷ್ಮಿಯ ಜೀವನದಲ್ಲಿ ಉಳಿದಿರುವ ಒಂದು ದೊಡ್ಡ ಆಸೆ — ಕಾಶಿಗೆ ಹೋಗಿ ವಿಶ್ವನಾಥನ ದರ್ಶನ ಪಡೆದು, ಜೀವನವನ್ನು ಕೊನೆಗಳಿಸುವುದು... ಅದು ಸಾರ್ಥಕವಾಯಿತೇ...!?.",
     "body": [
       "**ಕಥಾಸಾರ:**",

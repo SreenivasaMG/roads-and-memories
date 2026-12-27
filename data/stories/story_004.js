@@ -5,7 +5,7 @@ window.STORIES.push({
   "category": "ಜೀವನ",
   "date": "2026-02-07",
   "minutes": 12,
-  "image": "assets/images/path.svg",
+  "image": "assets/images/stories/LastWorkingDay.jpg",
   "excerpt": "ಸ್ನೇಹಿತನ ಅಕಸ್ಮಿಕ ಸಾವು ಮತ್ತು ಸಹೋದ್ಯೋಗಿಯ ಕೆಲಸ ಕಳೆದುಕೊಳ್ಳುವ ಘಟನೆಗಳು ರಮೇಶ್ ಹಾಗೂ ಆನಂದರ ಬದುಕಿನ ಭದ್ರತೆ, ನಾಳೆಯ ನಂಬಿಕೆ ಮತ್ತು ಜೀವನದ ಅರ್ಥದ ಬಗ್ಗೆ ಹೊಸ ಪ್ರಶ್ನೆಗಳನ್ನು ಹುಟ್ಟಿಸುತ್ತವೆ.",
   "body": [
     "**ಕಥಾಸಾರ:**",

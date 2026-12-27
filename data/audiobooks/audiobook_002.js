@@ -1,17 +1,19 @@
 window.AUDIOBOOKS = window.AUDIOBOOKS || [];
 window.AUDIOBOOKS.push({
     "id": "travelogue-02",
-    "book": "ಪಯಣದ ನೆನಪುಗಳು",
+    "book": "ಬೆಂಗಳೂರಿನಿಂದ ಲಂಡನ್‌ಗೆ - ಆಡಿಯೋ ಮಾದರಿಗಳು",
     "number": 2,
-    "title": "ಪಯಣದ ಆರಂಭ",
-    "duration": "",
-    "url": "",
-    "excerpt": "ಒಂದು ಹೊಸ ಪಯಣದ ಮೊದಲ ಹೆಜ್ಜೆ.",
+    "title": "ಮುನ್ನುಡಿ",
+    "duration": "9:54 min",
+    "reader": "ಆರ್‌ ಎಸ್‌ ಪ್ರಕಾಶ್",
+    "url": "assets/audio/02-Munnudi.mp3",
+    "purchaseUrl": "https://mylang.in/products/vvs7snxi7pzgpkufpovq",
+    "excerpt": "ಮುನ್ನುಡಿ - ಬೆಂಗಳೂರಿನಿಂದ ಹೈದರಾಬಾದ್‌ವರೆಗೆ ಕಾರು ಪ್ರಯಾಣದ ಪರಿಚಯ.",
     "body": [],
-    "comments": [],
     "en": {
-      "book": "Memories of a Journey",
-      "title": "The Journey Begins",
-      "excerpt": "The first step of a new journey."
+      "reader": "R S Prakash",
+      "book": "Road to London - Sample Audios",
+      "title": "Introduction",
+      "excerpt": "Foreward of the Car journey - from Bangalore to Hyderabad."
     }
   });

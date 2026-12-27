@@ -5,7 +5,7 @@ window.STORIES.push({
   "category": "ಜೀವನ",
   "date": "2026-01-28",
   "minutes": 12,
-  "image": "assets/images/path.svg",
+  "image": "assets/images/stories/PriteeyeAsthi.jpg",
   "excerpt": "ಹದಿನೆಂಟು ವರ್ಷಗಳ ನಂತರ ಮಗಳು ಲಾವಣ್ಯ ಮತ್ತು ಮೊಮ್ಮಗಳು ಸಾನ್ವಿಯ ಆಗಮನದಿಂದ ಇಂದ್ರಮ್ಮಳ ಬದುಕಿನಲ್ಲಿ ಹೊಸ ಚೈತನ್ಯ ಮೂಡುತ್ತದೆ. ಪ್ರೀತಿ, ಪಶ್ಚಾತ್ತಾಪ ಮತ್ತು ಕ್ಷಮೆಯ ಮೂಲಕ ವರ್ಷಗಳ ದೂರ ಕರಗುತ್ತದೆಯೇ?",
   "body": [
     "**ಕಥಾಸಾರ:**",
