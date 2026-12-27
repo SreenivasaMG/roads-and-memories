@@ -5,7 +5,7 @@ window.STORIES.push({
     "category": "ಜೀವನ",
     "date": "2025-12-22",
     "minutes": 14,
-    "image": "assets/images/morning.svg",
+    "image": "assets/images/stories/MakkalaPoshaneyalli.jpg",
     "excerpt": "ಮಕ್ಕಳ ವ್ಯಕ್ತಿತ್ವ ನಿರ್ಮಾಣದಲ್ಲಿ ತಂದೆ-ತಾಯಿಯವರ ಪಾತ್ರ, ಮನೆಯ ವಾತಾವರಣ ಮತ್ತು ಪೋಷಕರ ಜವಾಬ್ದಾರಿ.",
     "body": [
       "**ಕಥಾಸಾರ:**",

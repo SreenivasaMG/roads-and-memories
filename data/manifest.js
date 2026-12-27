@@ -5,7 +5,6 @@ window.DATA_FILES = {
     'data/stories/story_003.js',
     'data/stories/story_004.js',
     'data/stories/story_005.js',
-    'data/stories/story_006.js',
     'data/stories/story_007.js',
     'data/stories/story_008.js',
     'data/stories/story_009.js',
@@ -27,7 +26,9 @@ window.DATA_FILES = {
     'data/audiobooks/audiobook_001.js',
     'data/audiobooks/audiobook_002.js',
     'data/audiobooks/audiobook_003.js',
-    'data/audiobooks/audiobook_004.js'
+    'data/audiobooks/audiobook_004.js',
+    'data/audiobooks/audiobook_005.js',
+    'data/audiobooks/audiobook_006.js'
   ],
   youtubeLinks: [
     'data/youtube-links/youtube_link_001.js',

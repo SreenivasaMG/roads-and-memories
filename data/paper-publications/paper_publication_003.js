@@ -12,10 +12,10 @@ window.PAPER_PUBLICATIONS.push({
   "excerpt": "ನೇಪಾಳದ ರಸುವಾಗಢಿಯಲ್ಲಿ ಸಂಭವಿಸಿದ ಭೀಕರ ಪ್ರವಾಹದಿಂದ ಎರಡು ದಿನಗಳ ಅಂತರದಲ್ಲಿ ಪಾರಾದ ಯಾತ್ರಿಕರ ಅನುಭವ. ಕೊನೆಯ ಕ್ಷಣದಲ್ಲಿ ಎಕ್ಸ್‌ಪ್ರೆಸ್ ವೀಸಾಕ್ಕಾಗಿ ಪಾವತಿಸಿದ ನಾಲ್ಕೂವರೆ ಸಾವಿರ ರೂಪಾಯಿ ಅವರ ಪಾಲಿಗೆ ಜೀವದ ಮೌಲ್ಯವಾಯಿತು.",
   "comments": [],
   "en": {
-    "title": "Publication 3: Add title",
-    "writer": "Add writer name",
-    "category": "",
-    "publication": "Add newspaper or magazine name",
-    "excerpt": "Add a short description of the publication here."
+    "title": "4,500 Rupees Saved My Life!",
+    "writer": "Sreenivasa M. G. Panibhatte",
+    "category": "Travel",
+    "publication": "Pravasi Prapancha",
+    "excerpt": "Dishaster in Rasuwagadhi, Nepal and how a last-minute payment of 4,500 rupees for an express visa saved the lives of travelers.",
   }
 });

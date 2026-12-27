@@ -5,7 +5,7 @@ window.STORIES.push({
   "category": "ಜೀವನ",
   "date": "2026-02-08",
   "minutes": 14,
-  "image": "assets/images/path.svg",
+  "image": "assets/images/stories/GadiStartAgbekaste.jpg",
   "excerpt": "ಸಾವು ಸನಿಹದಲ್ಲಿದೆ ಎಂಬ ಅರಿವಿನೊಂದಿಗೆ ಬದುಕುತ್ತಿರುವ ನಾಗತ್ತೆ ಮತ್ತು ಅವರ ಸ್ಥಿತಿಯನ್ನು ಕಂಡು ಹೇಗೆ ಮಾತನಾಡಿಸಬೇಕೆಂದು ತೊಳಲಾಡುವ ಭಾರತಿ — ಪ್ರೀತಿ, ನೆನಪು ಮತ್ತು ಸಾವನ್ನು ಧೈರ್ಯದಿಂದ ಎದುರಿಸುವ ಮನೋಬಲದ ಭಾವನಾತ್ಮಕ ಕಥೆ.",
   "body": [
     "**ಕಥಾಸಾರ:**",

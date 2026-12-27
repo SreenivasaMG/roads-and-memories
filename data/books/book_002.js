@@ -18,17 +18,9 @@ window.BOOKS.push({
     ],
     "comments": [
       {
-        "name": "ಮಾದರಿ ಓದುಗ",
+        "name": "Sample reader",
         "date": "2026-01-16",
-        "text": "ಪ್ರವಾಸದ ಅನುಭವಗಳನ್ನು ಓದಲು ಆಸಕ್ತಿದಾಯಕವಾಗಿದೆ. (ಮಾದರಿ ಅಭಿಪ್ರಾಯ)",
-        "en": {
-          "name": "Sample reader",
-          "text": "An interesting read about travel experiences. (Sample feedback)"
-        }
+        "text": "An interesting read about travel experiences. (Sample feedback)"
       }
-    ],
-    "en": {
-      "body": [
-      ]
-    }
+    ]
   });

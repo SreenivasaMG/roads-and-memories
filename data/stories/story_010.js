@@ -5,7 +5,7 @@ window.STORIES.push({
   "category": "ಪುಸ್ತಕ ವಿಮರ್ಶೆ",
   "date": "2026-03-28",
   "minutes": 5,
-  "image": "assets/images/path.svg",
+  "image": "assets/images/paperpublications/PravasiPrapancha_Raghuram.jpg",
   "excerpt": "20 ದೇಶಗಳು, 19,354 ಕಿ.ಮೀ. ಮತ್ತು 75 ದಿನಗಳ ಲಂಡನ್‌ವರೆಗಿನ ಕಾರುಯಾತ್ರೆಯನ್ನು ದಾಖಲಿಸಿದ ಶ್ರೀನಿವಾಸ ಎಂ.ಜಿ. ಪಾಣಿಭಾತೆಯವರ ಪ್ರವಾಸಕಥನದ ಪರಿಚಯ.",
   "body": [
     "**ಲೇಖಕರು:**",

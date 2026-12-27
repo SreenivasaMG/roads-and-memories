@@ -21,6 +21,11 @@ window.DATA_READY.then(() => {
   const menu = svg('<path d="M4 6h16M4 12h16M4 18h16"/>');
   const detailUrl = (type,id) => `detail.html?type=${encodeURIComponent(type)}&id=${encodeURIComponent(id)}`;
   const safeLink = (value) => { try { const u=new URL(value); return ['https:','http:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } };
+  const audioPath = (value) => {
+    if (typeof value !== 'string' || !value.trim()) return '';
+    if (/^assets\/audio\/[\w\p{L}./ -]+$/u.test(value) && !value.includes('..')) return value;
+    return safeLink(value);
+  };
   const imagePath = (value, fallback) => { if(typeof value !== 'string' || !value.trim()) return fallback; if(/^assets\/images\/[\w\p{L}./ -]+$/u.test(value) && !value.includes('..')) return value; return safeLink(value) || fallback; };
   const img = (value, fallback, alt, cls='', lazy=true) => `<img class="${cls}" src="${e(imagePath(value,fallback))}" data-fallback="${e(fallback)}" alt="${e(alt)}" ${lazy?'loading="lazy"':''} decoding="async">`;
   const date = value => { if(!value) return ''; const d=new Date(`${value}T00:00:00Z`); return Number.isNaN(d.valueOf()) ? e(value) : e(new Intl.DateTimeFormat(lang==='en'?'en-IN':'kn-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(d)); };
@@ -46,7 +51,7 @@ window.DATA_READY.then(() => {
   const bookCard = b => `<article class="feature">${img(b.image,'assets/images/book.svg',`${b.title} — ${lang==='en'?'Cover':'ಮುಖಪುಟ'}`,'bookcover')}<div><div class="eyebrow">${e(b.genre || ui('ಪುಸ್ತಕ'))}</div>${bookSubtitle(b.subtitle1)}<h2>${e(b.title)}</h2>${bookSubtitle(b.subtitle2)}<p>${e(b.excerpt)}</p><div class="actions">${link(ui('ಪುಸ್ತಕದ ವಿವರ'),detailUrl('book',b.id))}${action(ui('Amazon ನಲ್ಲಿ ಖರೀದಿಸಿ'),b.purchaseUrl,'gold')}</div></div></article>`;
   const interviewCard = v => `<article class="card"><a href="${detailUrl('interview',v.id)}" class="playoverlay ${v.url?'':'placeholder'}" aria-label="${e(v.title)}">${img(videoImage(v),'assets/images/video.svg','','cover videoimg')}</a><div class="cardbody"><div class="meta">${meta([e(v.category),e(v.channel),dateTag(v.date)])}</div><h3><a href="${detailUrl('interview',v.id)}">${e(v.title)}</a></h3><p>${e(v.excerpt)}</p><div class="cardfoot">${textLink(ui('ವಿವರ ಮತ್ತು ಅಭಿಪ್ರಾಯ'),detailUrl('interview',v.id))}${safeLink(v.url)?`<a class="textlink" href="${e(safeLink(v.url))}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>`:ui('<span>ಶೀಘ್ರದಲ್ಲೇ</span>')}</div></div></article>`;
   const youtubeLinkCard = v => `<article class="card"><a href="${e(safeLink(v.url))}" class="playoverlay" target="_blank" rel="noopener noreferrer" aria-label="${e(v.title)}">${img(videoImage(v),'assets/images/video.svg',v.title,'cover videoimg')}</a><div class="cardbody"><div class="meta">${meta([e(v.category),e(v.channel),dateTag(v.date)])}</div><h3><a href="${e(safeLink(v.url))}" target="_blank" rel="noopener noreferrer">${e(v.title)}</a></h3><div class="cardfoot"><a class="textlink" href="${e(safeLink(v.url))}" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div></article>`;
-  const audioTile = a => `<article class="audio-tile"><span class="audio-num">${e(String(a.number).padStart(2,'0'))}</span><div class="audio-info"><h3><a href="${detailUrl('audio',a.id)}">${e(a.title)}</a></h3><small>${meta([e(a.duration || ui('ಅಧ್ಯಾಯ ')+a.number),`${count(a)} ${ui("ಅಭಿಪ್ರಾಯ")}`])}</small><div>${textLink(ui('ವಿವರಗಳು'),detailUrl('audio',a.id))}</div></div>${safeLink(a.url)?`<a class="audio-icon" href="${e(safeLink(a.url))}" target="_blank" rel="noopener noreferrer" aria-label="${e(a.title)} ${ui("ಆಲಿಸಿ")}">▷</a>`:ui('<span class="audio-icon" title="ಲಿಂಕ್ ಶೀಘ್ರದಲ್ಲೇ" aria-label="ಲಿಂಕ್ ಶೀಘ್ರದಲ್ಲೇ">▷</span>')}</article>`;
+  const audioTile = a => `<article class="audio-tile"><span class="audio-num">${e(String(a.number).padStart(2,'0'))}</span><div class="audio-info"><h3><a href="${detailUrl('audio',a.id)}">${e(a.title)}</a></h3><small>${meta([e(a.duration || ui('ಅಧ್ಯಾಯ ')+a.number),a.reader?`${lang==='en'?'Reader':'ಓದುಗರು'}: ${e(a.reader)}`:'',a.launchDate?`${lang==='en'?'Launched':'ಪ್ರಾರಂಭ ದಿನಾಂಕ'}: ${date(a.launchDate)}`:''])}</small><div>${textLink(ui('ವಿವರಗಳು'),detailUrl('audio',a.id))}</div></div>${audioPath(a.url)?`<a class="audio-icon" href="${detailUrl('audio',a.id)}" aria-label="${e(a.title)} ${ui("ಆಲಿಸಿ")}">▷</a>`:ui('<span class="audio-icon" title="ಲಿಂಕ್ ಶೀಘ್ರದಲ್ಲೇ" aria-label="ಲಿಂಕ್ ಶೀಘ್ರದಲ್ಲೇ">▷</span>')}</article>`;
   const audioGrid = items => items.length ? `<div class="audio-grid">${items.map(audioTile).join('')}</div>` : empty();
   
   const inlineText = text => text.split(/(\*\*[^*]+\*\*)/g).map(part => {
@@ -108,7 +113,7 @@ window.DATA_READY.then(() => {
     document.body.dataset.page = page;
     document.documentElement.lang = lang;
     document.querySelector('.skip').textContent = ui('ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ');
-  nav = [['index',ui('ಮುಖಪುಟ')],['about',ui('ಲೇಖಕರ ಪರಿಚಯ')],['stories',ui('ಸಣ್ಣ ಕಥೆಗಳು')],['library',ui('ಪುಸ್ತಕಗಳು')],['paper-publications',ui('ಪತ್ರಿಕೆ ಪ್ರಕಟಣೆಗಳು')],['interviews',ui('ಸಂದರ್ಶನಗಳು')],['youtube-links',ui('ಯೂಟ್ಯೂಬ್ ಲಿಂಕ್‌ಗಳು')],['audiobooks',ui('ಧ್ವನಿ ಪುಸ್ತಕಗಳು')]];
+  nav = [['index',ui('ಮುಖಪುಟ')],['about',ui('ಲೇಖಕರ ಪರಿಚಯ')],['stories',ui('ಸಣ್ಣ ಕಥೆಗಳು')],['library',ui('ಪುಸ್ತಕಗಳು')],['paper-publications',ui('ಪತ್ರಿಕೆ ಪ್ರಕಟಣೆಗಳು')],['interviews',ui('ಸಂದರ್ಶನಗಳು')],['youtube-links',ui('ಯೂಟ್ಯೂಬ್ ಲಿಂಕ್‌ಗಳು')],['audiobooks',ui('ಧ್ವನಿ ಪುಸ್ತಕಗಳು')],['photo-gallery',ui('ಫೋಟೋ ಗ್ಯಾಲರಿ')]];
   types = {
     story:{items:STORIES,page:'stories',label:ui('ಸಣ್ಣ ಕಥೆಗಳು')},book:{items:BOOKS,page:'library',label:ui('ಪುಸ್ತಕ ಭಂಡಾರ')},
     interview:{items:INTERVIEWS,page:'interviews',label:ui('ಸಂದರ್ಶನಗಳು')},audio:{items:AUDIOBOOKS,page:'audiobooks',label:ui('ಧ್ವನಿ ಪುಸ್ತಕಗಳು')}
@@ -125,7 +130,7 @@ window.DATA_READY.then(() => {
   const menuButton=document.querySelector('#menu');
   menuButton.addEventListener('click',()=>{const open=document.querySelector('#navlinks').classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});
   document.querySelector('#language').onclick=()=>{lang=lang==='en'?'kn':'en';store('aksharayana-lang',lang);const y=scrollY;render();scrollTo(0,y);document.querySelector('#language').focus({preventScroll:true});};
-  document.querySelector('#footer').innerHTML=`<div class="footer"><div class="wrap"><div class="footgrid"><div><h2>${e(SITE.name)}</h2><p>${e(SITE.footer)}</p></div><nav class="footlinks" aria-label="${ui("ಇತರ ಪುಟಗಳು")}"><a href="about.html">${ui("ಲೇಖಕರ ಪರಿಚಯ")}</a><a href="stories.html">${ui("ಕಥೆಗಳು")}</a><a href="library.html">${ui("ಪುಸ್ತಕಗಳು")}</a><a href="paper-publications.html">${ui("ಪತ್ರಿಕೆ ಪ್ರಕಟಣೆಗಳು")}</a><a href="contact.html">${ui("ಸಂಪರ್ಕ")}</a></nav></div><div class="footbottom"><span>© ${new Date().getFullYear()} ${e(SITE.author.name)}</span><span>${ui("ಕನ್ನಡ ಸಾಹಿತ್ಯ · Kannada literature")}</span></div></div></div>`;
+  document.querySelector('#footer').innerHTML=`<div class="footer"><div class="wrap"><div class="footgrid"><div><h2>${e(SITE.name)}</h2><p>${e(SITE.footer)}</p></div><nav class="footlinks" aria-label="${ui("ಇತರ ಪುಟಗಳು")}"><a href="about.html">${ui("ಲೇಖಕರ ಪರಿಚಯ")}</a><a href="stories.html">${ui("ಕಥೆಗಳು")}</a><a href="library.html">${ui("ಪುಸ್ತಕಗಳು")}</a><a href="paper-publications.html">${ui("ಪತ್ರಿಕೆ ಪ್ರಕಟಣೆಗಳು")}</a><a href="photo-gallery.html">${ui("ಫೋಟೋ ಗ್ಯಾಲರಿ")}</a><a href="contact.html">${ui("ಸಂಪರ್ಕ")}</a></nav></div><div class="footbottom"><span>© ${new Date().getFullYear()} ${e(SITE.author.name)}</span><span>${ui("ಕನ್ನಡ ಸಾಹಿತ್ಯ · Kannada literature")}</span></div></div></div>`;
   main.innerHTML=(renderers[page]||notFound)();
   if(lang==='en') {
     const walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT); let node, missing=false;
@@ -151,10 +156,50 @@ window.DATA_READY.then(() => {
   function library(){return `<div class="wrap pagebody">${pageHead('Library',ui('ಪುಸ್ತಕ ಭಂಡಾರ'),ui('ಲೇಖಕರ ಪ್ರಕಟಿತ ಪುಸ್ತಕಗಳು ಮತ್ತು ಅವುಗಳ ಪರಿಚಯ.'))}<div class="group">${BOOKS.length?BOOKS.map(b=>`<div class="group">${bookCard(b)}</div>`).join(''):empty()}</div></div>`;}
   function interviews(){return `<div class="wrap pagebody">${pageHead('Interviews',ui('ಸಂದರ್ಶನಗಳು'),ui('ಸಾಹಿತ್ಯ, ಪ್ರವಾಸ ಮತ್ತು ಬರವಣಿಗೆ ಕುರಿತ ಮಾತುಕತೆಗಳು.'))}<div class="filterbar"><input id="search" type="search" placeholder="${ui('ಸಂದರ್ಶನಗಳನ್ನು ಹುಡುಕಿ…')}" aria-label="${ui('ಸಂದರ್ಶನಗಳನ್ನು ಹುಡುಕಿ')}"><select id="category" aria-label="${ui('ವರ್ಗ')}"><option value="">${ui('ಎಲ್ಲ ವರ್ಗಗಳು')}</option>${[...new Set(INTERVIEWS.map(v=>v.category).filter(Boolean))].map(c=>`<option value="${e(c)}">${e(c)}</option>`).join('')}</select></div><div id="results" aria-live="polite">${grid(INTERVIEWS,interviewCard)}</div></div>`;}
   function youtubeLinks(){return `<div class="wrap pagebody">${pageHead('YouTube Links',ui('ಯೂಟ್ಯೂಬ್ ಲಿಂಕ್‌ಗಳು'),ui('ಆಯ್ದ ಯೂಟ್ಯೂಬ್ ವೀಡಿಯೊಗಳು.'))}<div class="filterbar"><input id="search" type="search" placeholder="${ui('ವೀಡಿಯೊಗಳನ್ನು ಹುಡುಕಿ…')}" aria-label="${ui('ವೀಡಿಯೊಗಳನ್ನು ಹುಡುಕಿ')}"><select id="category" aria-label="${ui('ವರ್ಗ')}"><option value="">${ui('ಎಲ್ಲ ವರ್ಗಗಳು')}</option>${[...new Set(YOUTUBE_LINKS.map(v=>v.category).filter(Boolean))].map(c=>`<option value="${e(c)}">${e(c)}</option>`).join('')}</select></div><div id="results" aria-live="polite">${grid(YOUTUBE_LINKS,youtubeLinkCard)}</div></div>`;}
-  function audiobooks(){const groups=new Map();sortedAudio.forEach(a=>{const key=a.book||ui('ಧ್ವನಿ ಪುಸ್ತಕ');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(a);});return `<div class="wrap pagebody">${pageHead('Audiobooks',ui('ಧ್ವನಿ ಪುಸ್ತಕಗಳು'),ui('ಅಧ್ಯಾಯಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ, ಆಲಿಸಿ ಮತ್ತು ಓದುಗರ ಅಭಿಪ್ರಾಯಗಳನ್ನು ನೋಡಿ.'))}${groups.size?[...groups].map(([title,items])=>`<section class="group"><h2>${e(title)}</h2>${audioGrid(items)}</section>`).join(''):empty()}</div>`;}
+  function audiobooks(){const groups=new Map();sortedAudio.forEach(a=>{const key=a.book||ui('ಧ್ವನಿ ಪುಸ್ತಕ');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(a);});const purchaseUrl=AUDIOBOOKS.find(a=>a.purchaseUrl)?.purchaseUrl;return `<div class="wrap pagebody">${pageHead('Audiobooks',ui('ಧ್ವನಿ ಪುಸ್ತಕಗಳು'),ui('ಅಧ್ಯಾಯಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ, ಆಲಿಸಿ ಮತ್ತು ಓದುಗರ ಅಭಿಪ್ರಾಯಗಳನ್ನು ನೋಡಿ.'))}${purchaseUrl?`<div class="actions" style="margin-top:-12px;margin-bottom:28px">${action(lang==='en'?'Purchase Full Audiobook':'ಪೂರ್ಣ ಆಡಿಯೋ ಪುಸ್ತಕವನ್ನು ಖರೀದಿಸಿ',purchaseUrl,'gold')}</div>`:''}${groups.size?[...groups].map(([title,items])=>`<section class="group"><h2>${e(title)}</h2>${audioGrid(items)}</section>`).join(''):empty()}</div>`;}
+  function photoGallery(){
+    const photos=[];
+    const add=(src,title,category)=>{if(typeof src==='string'&&src&&src!== 'assets/images/path.svg'&&!photos.some(p=>p.src===src))photos.push({src,title,category});};
+    const categoryName={
+      Home: lang==='en'?'Home':'ಮುಖಪುಟ',
+      About: lang==='en'?'About':'ಲೇಖಕರ ಪರಿಚಯ',
+      Stories: lang==='en'?'Stories':'ಸಣ್ಣ ಕಥೆಗಳು',
+      Books: lang==='en'?'Books':'ಪುಸ್ತಕಗಳು',
+      Interviews: lang==='en'?'Interviews':'ಸಂದರ್ಶನಗಳು',
+      Publications: lang==='en'?'Publications':'ಪ್ರಕಟಣೆಗಳು'
+    };
+    const collectBodyImages=(body,storyTitle)=>{
+      (body||[]).forEach(entry=>{
+        if(typeof entry==='string'){
+          const image=/^__IMAGE__:(.+)$/.exec(entry);
+          if(image)add(image[1],storyTitle,categoryName.Stories);
+        }else if(Array.isArray(entry)){
+          collectBodyImages(entry,storyTitle);
+        }else if(entry&&typeof entry==='object'){
+          Object.values(entry).forEach(value=>{
+            if(Array.isArray(value))collectBodyImages(value,storyTitle);
+          });
+        }
+      });
+    };
+    add(SITE.hero.image,lang==='en'?'Journey':'ಪಯಣ',categoryName.Home);
+    add(SITE.author.photo,lang==='en'?'Author':'ಲೇಖಕ',categoryName.About);
+    STORIES.forEach(s=>{
+      add(s.image,s.title,categoryName.Stories);
+      collectBodyImages(s.body,s.title);
+    });
+    BOOKS.forEach(b=>add(b.image,b.title,categoryName.Books));
+    INTERVIEWS.forEach(v=>add(v.image,v.title,categoryName.Interviews));
+    PAPER_PUBLICATIONS.forEach(p=>add(p.image,p.title,categoryName.Publications));
+    const gallery=photos.map(p=>`<figure class="gallery-item"><a href="${e(p.src)}" target="_blank" rel="noopener noreferrer" aria-label="${e(p.title)}">${img(p.src,'assets/images/hero.svg',p.title,'gallery-image',true)}</a><figcaption><span>${e(p.category)}</span><strong>${e(p.title)}</strong></figcaption></figure>`).join('');
+    return `<div class="wrap pagebody">${pageHead('Photo Gallery',ui('ಫೋಟೋ ಗ್ಯಾಲರಿ'),ui('ಸಾಹಿತ್ಯ, ಪಯಣ ಮತ್ತು ಪ್ರಕಟಣೆಗಳಲ್ಲಿ ಬಳಸಿದ ಆಯ್ದ ಫೋಟೋಗಳು.'))}${photos.length?`<div class="gallery-grid">${gallery}</div>`:empty()}</div>`;
+  }
   function paperPublications(){return `<div class="wrap pagebody">${pageHead('Paper Publications',ui('ಪತ್ರಿಕೆ ಪ್ರಕಟಣೆಗಳು'),ui('ಪತ್ರಿಕೆಗಳಲ್ಲಿ ಪ್ರಕಟವಾದ ಬರಹಗಳ ಸಂಗ್ರಹ.'))}<div class="filterbar"><input id="search" type="search" placeholder="${ui('ಪ್ರಕಟಣೆಗಳನ್ನು ಹುಡುಕಿ…')}" aria-label="${ui('ಪ್ರಕಟಣೆಗಳನ್ನು ಹುಡುಕಿ')}"><select id="category" aria-label="${ui('ವರ್ಗ')}"><option value="">${ui('ಎಲ್ಲ ವರ್ಗಗಳು')}</option>${[...new Set(PAPER_PUBLICATIONS.map(p=>p.category).filter(Boolean))].map(c=>`<option value="${e(c)}">${e(c)}</option>`).join('')}</select></div><div id="results" aria-live="polite">${grid(PAPER_PUBLICATIONS,paperPublicationCard)}</div></div>`;}
-  function contact(){const email=SITE.author.email;return `<div class="wrap pagebody">${pageHead('Contact',ui('ಸಂಪರ್ಕ'),ui('ಲೇಖಕರನ್ನು ಸಂಪರ್ಕಿಸಲು ಮತ್ತು ನಿಮ್ಮ ಅಭಿಪ್ರಾಯಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಲು.'))}<div class="contactbox"><h2>${e(SITE.author.name)}</h2>${email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?`<p><a class="textlink" href="mailto:${e(email)}">${e(email)}</a></p>`:ui('<p>ಸಂಪರ್ಕ ವಿವರಗಳನ್ನು ಶೀಘ್ರದಲ್ಲೇ ಸೇರಿಸಲಾಗುವುದು.</p>')}<div class="actions">${(SITE.author.links||[]).filter(l=>safeLink(l.url)).map(l=>action(l.label,l.url,'secondary')).join('')}</div><p>${ui("ಅಭಿಪ್ರಾಯಗಳನ್ನು ಲೇಖಕರ ಅನುಮೋದನೆಯ ನಂತರ ಈ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಪ್ರಕಟಿಸಲಾಗುತ್ತದೆ.")}</p></div></div>`;}
-  function comments(item){return `<section class="comments" aria-labelledby="comments-title"><h2 id="comments-title">${ui("ಓದುಗರ ಅಭಿಪ್ರಾಯಗಳು")} (${count(item)})</h2><p>${ui("ಓದುಗರಿಂದ ಸ್ವೀಕರಿಸಿದ ಆಯ್ದ ಅಭಿಪ್ರಾಯಗಳು.")}</p>${count(item)?item.comments.map(c=>`<article class="comment"><div class="avatar" aria-hidden="true">${e(Array.from(c.name||ui('ಓ'))[0]||ui('ಓ'))}</div><div><strong>${e(c.name)}</strong>${dateTag(c.date)}<p>${e(c.text)}</p></div></article>`).join(''):empty(ui('ಇನ್ನೂ ಯಾವುದೇ ಅಭಿಪ್ರಾಯ ಪ್ರಕಟಿಸಲಾಗಿಲ್ಲ.'))}</section>`;}
+  function contact(){const email=SITE.author.email,mobile=SITE.author.mobile,address=SITE.author.address;return `<div class="wrap pagebody">${pageHead('Contact',ui('ಸಂಪರ್ಕ'),ui('ಲೇಖಕರನ್ನು ಸಂಪರ್ಕಿಸಲು ಮತ್ತು ನಿಮ್ಮ ಅಭಿಪ್ರಾಯಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಲು.'))}<div class="contactbox"><h2>${e(SITE.author.name)}</h2>${email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?`<p><strong>${lang==='en'?'Email':'ಇಮೇಲ್'}:</strong> <a class="textlink" href="mailto:${e(email)}">${e(email)}</a></p>`:''}${mobile?`<p><strong>${lang==='en'?'Mobile':'ಮೊಬೈಲ್'}:</strong> <a class="textlink" href="tel:${e(mobile.replace(/\s+/g,''))}">${e(mobile)}</a></p>`:''}${address?`<p><strong>${lang==='en'?'Address':'ವಿಳಾಸ'}:</strong> ${e(address)}</p>`:''}${!email&&!mobile&&!address?ui('<p>ಸಂಪರ್ಕ ವಿವರಗಳನ್ನು ಶೀಘ್ರದಲ್ಲೇ ಸೇರಿಸಲಾಗುವುದು.</p>'):''}<div class="actions">${(SITE.author.links||[]).filter(l=>safeLink(l.url)).map(l=>action(l.label,l.url,'secondary')).join('')}</div><p>${ui("ಅಭಿಪ್ರಾಯಗಳನ್ನು ಲೇಖಕರ ಅನುಮೋದನೆಯ ನಂತರ ಈ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಪ್ರಕಟಿಸಲಾಗುತ್ತದೆ.")}</p></div></div>`;}
+  function comments(item){return `<section class="comments" aria-labelledby="comments-title"><h2 id="comments-title">${ui("ಓದುಗರ ಅಭಿಪ್ರಾಯಗಳು")} (${count(item)})</h2><p>${ui("ಓದುಗರಿಂದ ಸ್ವೀಕರಿಸಿದ ಆಯ್ದ ಅಭಿಪ್ರಾಯಗಳು.")}</p>${count(item)?item.comments.map(c=>{
+    const extended=Array.isArray(c.extended)?c.extended.map(part=>e(part)).join('\n\n'):e(c.extended);
+    return `<article class="comment"><div class="avatar" aria-hidden="true">${e(Array.from(c.name||ui('ಓ'))[0]||ui('ಓ'))}</div><div><strong>${e(c.name)}</strong>${dateTag(c.date)}<p>${e(c.text)}</p>${c.extended?`<details class="comment-more"><summary>${ui("ಮತ್ತಷ್ಟು ಓದಿ")}</summary><p>${extended}</p></details>`:''}</div></article>`;
+  }).join(''):empty(ui('ಇನ್ನೂ ಯಾವುದೇ ಅಭಿಪ್ರಾಯ ಪ್ರಕಟಿಸಲಾಗಿಲ್ಲ.'))}</section>`;}
   function notFound(){return `<div class="wrap pagebody">${pageHead('404',ui('ಪುಟ ಕಂಡುಬಂದಿಲ್ಲ'),ui('ನೀವು ಹುಡುಕುತ್ತಿರುವ ಪುಟ ಲಭ್ಯವಿಲ್ಲ.'))}${link(ui('ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ'),'index.html')}</div>`;}
   function detail(){
     const type=params.get('type');
@@ -176,11 +221,14 @@ window.DATA_READY.then(() => {
       details=meta([e(item.channel),dateTag(item.date)]);
       buttons=action(ui('YouTube ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ'),item.url);
     }else{
-      details=meta([e(item.book),`${ui("ಅಧ್ಯಾಯ")} ${e(item.number)}`,e(item.duration)]);
-      buttons=action(ui('ಆಡಿಯೋ ಆಲಿಸಿ'),item.url);
+      details=meta([e(item.book),`${ui("ಅಧ್ಯಾಯ")} ${e(item.number)}`,e(item.duration),item.reader?`${lang==='en'?'Reader':'ಓದುಗರು'}: ${e(item.reader)}`:'',item.launchDate?`${lang==='en'?'Launched':'ಪ್ರಾರಂಭ ದಿನಾಂಕ'}: ${date(item.launchDate)}`:'']);
+      const source=audioPath(item.url);
+      media=source?`<audio class="audio-player" controls controlsList="nodownload noplaybackrate" preload="metadata" style="width:100%;margin:24px 0" oncontextmenu="return false"><source src="${e(source)}" type="audio/mpeg">${ui("ಈ ಬ್ರೌಸರ್‌ ಆಡಿಯೋ ಪ್ಲೇಯರ್‌ಗೆ ಬೆಂಬಲಿಸುವುದಿಲ್ಲ.")}</audio>`:'';
+      const purchaseUrl=item.purchaseUrl || AUDIOBOOKS.find(a=>a.purchaseUrl)?.purchaseUrl;
+      buttons=action(lang==='en'?'Purchase Full Audiobook':'ಪೂರ್ಣ ಆಡಿಯೋ ಪುಸ್ತಕವನ್ನು ಖರೀದಿಸಿ',purchaseUrl,'gold');
     }
-    return `<article class="detail"><a class="back" href="${conf.page}.html">← ${conf.label}</a><div class="meta">${details}</div>${type==='book'?bookSubtitle(item.subtitle1):''}<h1 class="${type==='book'?'book-title':''}">${e(item.title)}</h1>${type==='book'?bookSubtitle(item.subtitle2):''}<p class="lead">${e(item.excerpt)}</p>${media}${buttons?`<div class="actions">${buttons}</div>`:''}<div class="controls"><span>${ui("ಅಕ್ಷರ ಗಾತ್ರ")}</span><button id="smaller" type="button" aria-label="Decrease reading font size">A−</button><button id="larger" type="button" aria-label="Increase reading font size">A+</button><button id="share" class="share" type="button">${ui("ಲಿಂಕ್ ನಕಲಿಸಿ")}</button><span id="share-status" role="status"></span></div><div class="prose">${paragraphs(item.body)}</div>${comments(item)}</article>`;}
-  const renderers={index:home,stories,about,library,interviews,audiobooks,'paper-publications':paperPublications,'youtube-links':youtubeLinks,contact,detail,'404':notFound};
+    return `<article class="detail"><a class="back" href="${conf.page}.html">← ${conf.label}</a><div class="meta">${details}</div>${type==='book'?bookSubtitle(item.subtitle1):''}<h1 class="${type==='book'?'book-title':''}">${e(item.title)}</h1>${type==='book'?bookSubtitle(item.subtitle2):''}<p class="lead">${e(item.excerpt)}</p>${media}${buttons?`<div class="actions">${buttons}</div>`:''}<div class="controls"><span>${ui("ಅಕ್ಷರ ಗಾತ್ರ")}</span><button id="smaller" type="button" aria-label="Decrease reading font size">A−</button><button id="larger" type="button" aria-label="Increase reading font size">A+</button><button id="share" class="share" type="button">${ui("ಲಿಂಕ್ ನಕಲಿಸಿ")}</button><span id="share-status" role="status"></span></div><div class="prose">${paragraphs(item.body)}</div>${type==='audio'?'':comments(item)}</article>`;}
+  const renderers={index:home,stories,about,library,interviews,audiobooks,'paper-publications':paperPublications,'youtube-links':youtubeLinks,'photo-gallery':photoGallery,contact,detail,'404':notFound};
   document.addEventListener('error',ev=>{const el=ev.target;if(el instanceof HTMLImageElement && el.dataset.fallback && !el.dataset.fallbackUsed){el.dataset.fallbackUsed='true';el.src=el.dataset.fallback;}},true);
   // Same-document navigation: data and fonts stay loaded, so cards never blank the entire page.
   const routes = new Set(Object.keys(renderers).map(name=>name+'.html'));

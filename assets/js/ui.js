@@ -89,5 +89,10 @@ window.UI_EN = {
   "Amazon ನಲ್ಲಿ ಖರೀದಿಸಿ": "Buy on Amazon",
   "YouTube ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ": "Watch on YouTube",
   "ಕನ್ನಡ ಸಾಹಿತ್ಯ · Kannada literature": "Kannada literature",
-  "ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ": "Skip to content"
+  "ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ": "Skip to content",
+  "ಫೋಟೋ ಗ್ಯಾಲರಿ": "Photo Gallery",
+  "ಸಾಹಿತ್ಯ, ಪಯಣ ಮತ್ತು ಪ್ರಕಟಣೆಗಳಲ್ಲಿ ಬಳಸಿದ ಆಯ್ದ ಫೋಟೋಗಳು.": "Selected photos used across literature, journeys and publications.",
+  "ಪ್ರಕಟಣೆಗಳು": "Publications",
+  "ಪುಸ್ತಕಗಳು": "Books",
+  "ಮತ್ತಷ್ಟು ಓದಿ": "Read more"
 };
